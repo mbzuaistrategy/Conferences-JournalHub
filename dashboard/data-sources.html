@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Sources | Academic Venue Intelligence Hub</title>
+    <link rel="stylesheet" href="styles.css?v=20260514-4">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Admin Section</p>
+        <h1>Data Sources</h1>
+      </div>
+      <div class="topbar-links">
+        <a class="text-link" href="index.html">Dashboard</a>
+        <a class="text-link" href="venue.html?id=neurips">NeurIPS Profile</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Source Registry</p>
+            <h2>Tracked Data Sources</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data Field</th>
+                <th>Source Name</th>
+                <th>URL</th>
+                <th>Update Frequency</th>
+                <th>Last Updated</th>
+              </tr>
+            </thead>
+            <tbody id="dataSourcesBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="data-sources.js?v=20260514-4"></script>
+  </body>
+</html>

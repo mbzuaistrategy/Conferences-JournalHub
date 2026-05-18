@@ -1,0 +1,74 @@
+{
+  "source": "Conference publication records",
+  "updated_at": "2026-05-18T07:25:01Z",
+  "records": [],
+  "fetch_runs": [
+    {
+      "venue": "NeurIPS",
+      "year": 2025,
+      "group_id": "NeurIPS.cc/2025",
+      "selected_group_id": "NeurIPS.cc/2025",
+      "note_venueid": "NeurIPS.cc/2025/Conference",
+      "selected_note_venueid": "NeurIPS.cc/2025/Conference",
+      "accepted_invitation_id": "Needs verification",
+      "decision_invitation_id": "Needs verification",
+      "submission_invitation_id": "Needs verification",
+      "fetch_status": "Fetch failed",
+      "last_fetch_date": "2026-05-18T07:25:01Z",
+      "total_records_fetched": 0,
+      "accepted_papers": 0,
+      "missing_fields_count": 16,
+      "needs_verification_count": 16,
+      "source": "OpenReview",
+      "source_mode": "Needs verification",
+      "api_endpoint": "https://api2.openreview.net",
+      "fields_retrieved": [],
+      "fields_missing": [
+        "venue",
+        "year",
+        "paper_id",
+        "forum_id",
+        "title",
+        "authors",
+        "affiliations",
+        "abstract",
+        "keywords",
+        "subject_areas",
+        "decision",
+        "status",
+        "openreview_url",
+        "source",
+        "fetch_date",
+        "verification_status"
+      ],
+      "verification_status": "Needs verification",
+      "error": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+    }
+  ],
+  "analytics_by_venue_year": {
+    "neurips::2025": {
+      "total_papers_fetched": 0,
+      "accepted_papers": 0,
+      "paper_list_count": 0,
+      "recurring_authors": [],
+      "top_institutions": [],
+      "industry_vs_academia_split": [
+        {
+          "category": "Needs verification",
+          "paper_count": "Needs verification",
+          "notes": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+          "verification_status": "Needs verification"
+        }
+      ],
+      "research_themes": [],
+      "geographic_distribution": [
+        {
+          "location": "Needs verification",
+          "paper_count": "Needs verification",
+          "notes": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+          "verification_status": "Needs verification"
+        }
+      ]
+    }
+  }
+}

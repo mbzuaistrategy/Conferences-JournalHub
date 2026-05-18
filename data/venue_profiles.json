@@ -1,0 +1,1240 @@
+{
+  "hub_name": "Academic Venue Intelligence Hub",
+  "version": "0.3.0",
+  "last_updated": "2026-05-13",
+  "_comment": "Update the section tables weekly from official venue, proceedings, indexing, and approved internal sources. Keep uncertain records as 'Needs verification'.",
+  "profiles": [
+    {
+      "venue_id": "neurips",
+      "venue_name": "NeurIPS",
+      "full_name": "Conference on Neural Information Processing Systems",
+      "venue_type": "Conference",
+      "profile_status": "Detailed profile started",
+      "last_reviewed": "2026-05-13",
+      "summary": "The Neural Information Processing Systems conference, commonly known as NeurIPS, is one of the world's leading conferences for machine learning and artificial intelligence. Founded in 1987, it is now a multi-track interdisciplinary annual meeting that includes invited talks, demonstrations, symposia, and oral and poster presentations of refereed papers. It brings together research across machine learning, artificial intelligence, computational neuroscience, statistics, optimization, computer vision, natural language processing, scientific computing, and adjacent fields. It is widely treated as a flagship ML venue alongside ICML and ICLR.",
+      "next_conference": {
+        "label": "Next NeurIPS Conference",
+        "dates": "December 6-12, 2026",
+        "location": "Sydney, Australia",
+        "source": "NeurIPS 2026 official conference page",
+        "verification_status": "Verified"
+      },
+      "known_metrics": {
+        "google_scholar_h5_index": {
+          "value": 371,
+          "source_status": "Recorded value",
+          "source_to_check": "Google Scholar Metrics"
+        },
+        "google_scholar_h5_median": {
+          "value": 637,
+          "source_status": "Recorded value",
+          "source_to_check": "Google Scholar Metrics"
+        },
+        "journal_impact_factor": {
+          "value": "Not applicable (conference)",
+          "source_status": "Officially not applicable",
+          "source_to_check": "Clarivate Journal Citation Reports guidance; JIF applies to journals"
+        },
+        "submissions_2025": {
+          "value": 21575,
+          "source_status": "Recorded value",
+          "source_to_check": "Official NeurIPS 2025 statistics or program chair report"
+        },
+        "accepted_papers_2025": {
+          "value": 5290,
+          "source_status": "Recorded value",
+          "source_to_check": "Official NeurIPS 2025 statistics or proceedings"
+        },
+        "acceptance_rate_2025": {
+          "value": "~24.5%",
+          "source_status": "Recorded value",
+          "source_to_check": "Official NeurIPS 2025 statistics or program chair report"
+        },
+        "registrants_2025": {
+          "value": "~26,382",
+          "source_status": "Recorded value",
+          "source_to_check": "Official NeurIPS 2025 statistics"
+        }
+      },
+      "openreview": {
+        "mode": "live_with_fallback",
+        "snapshot_year": "2025",
+        "group_pattern": "NeurIPS.cc/{year}/Conference",
+        "years": [
+          "2025",
+          "2024",
+          "2023",
+          "2022",
+          "2021",
+          "2020",
+          "2019",
+          "2018",
+          "2017",
+          "2016",
+          "2015",
+          "2014"
+        ],
+        "api_base": "https://api2.openreview.net"
+      },
+      "section_notes": {
+        "basic_venue_information": "What this tells us: this section establishes whether the venue should be treated as a flagship benchmark and how it should be sourced for institutional tracking.",
+        "submission_acceptance_statistics": "Why it matters: acceptance rate alone is not enough. Submission scale, accepted-paper volume, and review load shape how selective and visible the venue really is. Source policy for this section: use GitHub lixin4ever as the primary historical tracker, OpenAccept as the cross-check source, and calculate acceptance rate from submissions and acceptances. The current OpenReview sync exposes 5,286 public accepted notes for NeurIPS 2025, including 77 oral, 687 spotlight, and 4,522 poster labels, plus 254 public rejected notes. OpenReview does not expose the full private submission pool as a public count for this cycle, so the official total submission count remains the correct denominator.",
+        "prestige_impact_metrics": "Why it matters: conferences do not use journal impact factor. For NeurIPS, h5-index, h5-median, ranking signals, and inclusion in respected venue lists are stronger prestige and citation indicators.",
+        "key_dates": "What this tells us: dates drive monitoring cadence, internal briefings, and when to refresh data or request verification.",
+        "departmental_relevance": "Why it matters: this section translates venue activity into MBZUAI research-focus fit and strategic-priority relevance.",
+        "trending_topics": "Why it matters: trend monitoring helps identify fast-moving themes that may affect hiring, partnerships, benchmarking, and internal prioritization.",
+        "review_process_quality": "Why it matters: review-process quality affects how much confidence to place in acceptance outcomes and how to interpret venue competitiveness over time.",
+        "cost_logistics": "What this tells us: this is operational rather than a core research-quality indicator, but it matters for attendance planning and leadership engagement.",
+        "mbzuai_university_performance": "Why it matters: this section captures MBZUAI participation and makes the venue actionable for internal benchmarking and visibility tracking.",
+        "competitive_benchmarking": "Why it matters: competitor and peer presence shows how MBZUAI compares against institutions that shape the field. Current dashboard rows use publicly reported university counts and should be treated as a sourced comparison sample rather than a fully normalized global ranking.",
+        "author_background_analysis": "Why it matters: institution, geography, and sector patterns reveal where research influence and collaboration networks are concentrated. The current dashboard view combines global accepted-author statistics from the public NeurIPS 2025 papers dataset with publicly reported institution updates; full venue-wide affiliation normalization is still pending.",
+        "historical_trends": "What this tells us: multi-year growth, scale, and impact trends show whether NeurIPS is becoming more central, more crowded, or more strategically important.",
+        "alerts_automation": "Why it matters: alerts keep the venue visible between annual cycles and reduce the risk of missing strategic signals.",
+        "data_collection_automation_guide": "Why it matters: clean automation lowers manual effort while preserving verification discipline.",
+        "update_schedule_summary": "What this tells us: not every section should be refreshed at the same frequency.",
+        "quick_reference_sources": "Why it matters: source grouping makes verification faster and reduces dependence on weak or secondary sources."
+      },
+      "basic_venue_information": [
+        {
+          "field": "Full name",
+          "value": "Conference on Neural Information Processing Systems",
+          "preferred_source": "NeurIPS official website",
+          "verification_status": "Verified"
+        },
+        {
+          "field": "Abbreviation",
+          "value": "NeurIPS",
+          "preferred_source": "NeurIPS official website",
+          "verification_status": "Verified"
+        },
+        {
+          "field": "Type",
+          "value": "Annual academic conference",
+          "preferred_source": "NeurIPS official website",
+          "verification_status": "Verified"
+        },
+        {
+          "field": "Founded",
+          "value": "1987",
+          "preferred_source": "Official NeurIPS history or proceedings archive",
+          "verification_status": "Needs verification"
+        },
+        {
+          "field": "Organizing body",
+          "value": "NeurIPS Foundation",
+          "preferred_source": "Official NeurIPS governance materials",
+          "verification_status": "Needs verification"
+        },
+        {
+          "field": "Website",
+          "value": "https://neurips.cc/",
+          "preferred_source": "NeurIPS official website",
+          "verification_status": "Verified"
+        },
+        {
+          "field": "CORE ranking",
+          "value": "A*",
+          "preferred_source": "CORE/ICORE conference ranking portal",
+          "verification_status": "Needs verification"
+        },
+        {
+          "field": "Primary field",
+          "value": "Machine Learning / Artificial Intelligence",
+          "preferred_source": "NeurIPS calls, proceedings, or CSRankings field mapping",
+          "verification_status": "Needs verification"
+        },
+        {
+          "field": "Strategic tier",
+          "value": "Tier 1 flagship ML/AI venue",
+          "preferred_source": "Internal Academic Venue Intelligence Hub classification",
+          "verification_status": "Provisional internal classification"
+        },
+        {
+          "field": "Assessment criteria covered",
+          "value": "Venue Prestige; Research Area Fit; Monitoring Value",
+          "preferred_source": "Internal Academic Venue Intelligence Hub framework",
+          "verification_status": "Internal framework"
+        }
+      ],
+      "submission_acceptance_statistics": [
+        {
+          "year": "2025",
+          "total_submissions": "21,575",
+          "total_acceptances": "5,290 official | 5,286 OpenReview public notes",
+          "acceptance_rate": "~24.5%",
+          "oral_papers": "77",
+          "spotlight_papers": "687",
+          "poster_papers": "4,522",
+          "source": "Official NeurIPS 2025 reporting for submissions and official acceptances; OpenReview public note sync for 5,286 accepted public notes, 77 oral, 687 spotlight, 4,522 poster, and 254 rejected public notes. OpenReview's 5,540 public submission-side records are not the full private conference submission pool.",
+          "verification_status": "Official/OpenReview discrepancy retained for evidence tracking"
+        },
+        {
+          "year": "2024",
+          "total_submissions": "15,671 main track",
+          "total_acceptances": "4,037 main track",
+          "acceptance_rate": "25.8% main track",
+          "oral_papers": "Needs verification",
+          "spotlight_papers": "Needs verification",
+          "poster_papers": "Needs verification",
+          "source": "Primary policy source: GitHub lixin4ever Conference-Acceptance-Rate; cross-check with OpenAccept historical page and official NeurIPS 2024 fact sheet",
+          "verification_status": "Source policy aligned; cross-source discrepancy remains"
+        },
+        {
+          "year": "2023",
+          "total_submissions": "12,343",
+          "total_acceptances": "3,218",
+          "acceptance_rate": "26.07%",
+          "oral_papers": "Needs verification",
+          "spotlight_papers": "Needs verification",
+          "poster_papers": "Needs verification",
+          "source": "Primary policy source: GitHub lixin4ever Conference-Acceptance-Rate; cross-check with OpenAccept historical statistics page [Main Research Track]",
+          "verification_status": "Reconciled to primary source; cross-check source retained"
+        },
+        {
+          "year": "2022",
+          "total_submissions": "10,411",
+          "total_acceptances": "2,672",
+          "acceptance_rate": "25.67%",
+          "oral_papers": "Needs verification",
+          "spotlight_papers": "Needs verification",
+          "poster_papers": "Needs verification",
+          "source": "Primary policy source: GitHub lixin4ever Conference-Acceptance-Rate; cross-check with OpenAccept historical statistics page [Main Research Track]",
+          "verification_status": "Primary source lists submission count but not accepted count; acceptance count retained from cross-check source"
+        },
+        {
+          "year": "2021",
+          "total_submissions": "9,122",
+          "total_acceptances": "2,344",
+          "acceptance_rate": "25.7%",
+          "oral_papers": "Needs verification",
+          "spotlight_papers": "Needs verification",
+          "poster_papers": "Needs verification",
+          "source": "Primary policy source: GitHub lixin4ever Conference-Acceptance-Rate; cross-check with OpenAccept historical statistics page [Main Research Track]",
+          "verification_status": "Reconciled to primary source; cross-check source retained"
+        },
+        {
+          "year": "2020",
+          "total_submissions": "9,454",
+          "total_acceptances": "1,900",
+          "acceptance_rate": "20.1%",
+          "oral_papers": "Needs verification",
+          "spotlight_papers": "Needs verification",
+          "poster_papers": "Needs verification",
+          "source": "Primary policy source: GitHub lixin4ever Conference-Acceptance-Rate; cross-check with OpenAccept historical statistics page [Main Research Track]",
+          "verification_status": "Reconciled to primary source; cross-check source retained"
+        },
+        {
+          "year": "2019",
+          "total_submissions": "6,743",
+          "total_acceptances": "1,428",
+          "acceptance_rate": "21.1%",
+          "oral_papers": "Needs verification",
+          "spotlight_papers": "Needs verification",
+          "poster_papers": "Needs verification",
+          "source": "Primary policy source: GitHub lixin4ever Conference-Acceptance-Rate; cross-check with OpenAccept historical statistics page [Main Research Track]",
+          "verification_status": "Reconciled to primary source; cross-check source retained"
+        },
+        {
+          "year": "2018",
+          "total_submissions": "4,856",
+          "total_acceptances": "1,011",
+          "acceptance_rate": "20.8%",
+          "oral_papers": "Needs verification",
+          "spotlight_papers": "Needs verification",
+          "poster_papers": "Needs verification",
+          "source": "Primary policy source: GitHub lixin4ever Conference-Acceptance-Rate; cross-check with OpenAccept historical statistics page [Main Research Track]",
+          "verification_status": "Reconciled to primary source; cross-check source retained"
+        },
+        {
+          "year": "2017",
+          "total_submissions": "3,240",
+          "total_acceptances": "678",
+          "acceptance_rate": "20.9%",
+          "oral_papers": "40",
+          "spotlight_papers": "112",
+          "poster_papers": "526",
+          "source": "Primary policy source: GitHub lixin4ever Conference-Acceptance-Rate; cross-check with OpenAccept historical statistics page [Main Research Track]",
+          "verification_status": "Reconciled to primary source; presentation counts available in primary source"
+        },
+        {
+          "year": "2016",
+          "total_submissions": "2,403",
+          "total_acceptances": "569",
+          "acceptance_rate": "23.6%",
+          "oral_papers": "Needs verification",
+          "spotlight_papers": "Needs verification",
+          "poster_papers": "Needs verification",
+          "source": "Primary policy source: GitHub lixin4ever Conference-Acceptance-Rate; cross-check with OpenAccept historical statistics page [Main Research Track]",
+          "verification_status": "Reconciled to primary source; cross-check source retained"
+        },
+        {
+          "year": "2015",
+          "total_submissions": "1,838",
+          "total_acceptances": "403",
+          "acceptance_rate": "21.9%",
+          "oral_papers": "Needs verification",
+          "spotlight_papers": "Needs verification",
+          "poster_papers": "Needs verification",
+          "source": "Primary policy source: GitHub lixin4ever Conference-Acceptance-Rate; cross-check with OpenAccept historical statistics page [Main Research Track]",
+          "verification_status": "Reconciled to primary source; cross-check source retained"
+        },
+        {
+          "year": "2014",
+          "total_submissions": "1,678",
+          "total_acceptances": "414",
+          "acceptance_rate": "24.7%",
+          "oral_papers": "Needs verification",
+          "spotlight_papers": "Needs verification",
+          "poster_papers": "Needs verification",
+          "source": "Primary policy source: GitHub lixin4ever Conference-Acceptance-Rate; cross-check with OpenAccept historical statistics page [Main Research Track]",
+          "verification_status": "Reconciled to primary source; cross-check source retained"
+        }
+      ],
+      "prestige_impact_metrics": [
+        {
+          "metric": "Google Scholar h5-index",
+          "value": "371",
+          "source": "Google Scholar Metrics",
+          "criterion_covered": "Citation Impact; Venue Prestige",
+          "verification_status": "Recorded value"
+        },
+        {
+          "metric": "Google Scholar h5-median",
+          "value": "637",
+          "source": "Google Scholar Metrics",
+          "criterion_covered": "Citation Impact; Venue Prestige",
+          "verification_status": "Recorded value"
+        },
+        {
+          "metric": "Google Scholar ranking",
+          "value": "Needs verification",
+          "source": "Google Scholar Metrics",
+          "criterion_covered": "Citation Impact; Venue Prestige",
+          "verification_status": "Needs verification"
+        },
+        {
+          "metric": "CORE ranking",
+          "value": "A*",
+          "source": "CORE/ICORE conference ranking portal",
+          "criterion_covered": "Venue Prestige",
+          "verification_status": "Needs verification"
+        },
+        {
+          "metric": "CSRankings inclusion",
+          "value": "Needs verification",
+          "source": "CSRankings",
+          "criterion_covered": "Venue Prestige",
+          "verification_status": "Needs verification"
+        },
+        {
+          "metric": "All-time h-index",
+          "value": "Needs verification",
+          "source": "Semantic Scholar or OpenAlex export",
+          "criterion_covered": "Citation Impact",
+          "verification_status": "Do not use unless calculated"
+        },
+        {
+          "metric": "Citation range",
+          "value": "Needs verification",
+          "source": "Semantic Scholar or OpenAlex export",
+          "criterion_covered": "Citation Impact",
+          "verification_status": "Do not use unless calculated"
+        }
+      ],
+      "key_dates": [
+        {
+          "date_item": "Call for papers opens",
+          "timing": "Needs verification",
+          "source": "Official NeurIPS CFP and website",
+          "criterion_covered": "Monitoring Value",
+          "update_note": "Use official CFP and website as primary source.",
+          "verification_status": "Needs verification"
+        },
+        {
+          "date_item": "Abstract deadline",
+          "timing": "Needs verification",
+          "source": "Official NeurIPS CFP and website",
+          "criterion_covered": "Monitoring Value",
+          "update_note": "Projected dates should be marked Projected / Needs verification.",
+          "verification_status": "Needs verification"
+        },
+        {
+          "date_item": "Full paper deadline",
+          "timing": "Needs verification",
+          "source": "Official NeurIPS CFP and website",
+          "criterion_covered": "Monitoring Value",
+          "update_note": "Projected dates should be marked Projected / Needs verification.",
+          "verification_status": "Needs verification"
+        },
+        {
+          "date_item": "Rebuttal / author response window",
+          "timing": "Needs verification",
+          "source": "Official NeurIPS CFP and OpenReview",
+          "criterion_covered": "Monitoring Value",
+          "update_note": "Check OpenReview and official conference timeline together.",
+          "verification_status": "Needs verification"
+        },
+        {
+          "date_item": "Decision notification",
+          "timing": "Needs verification",
+          "source": "Official NeurIPS website and OpenReview",
+          "criterion_covered": "Monitoring Value",
+          "update_note": "Use official decision-release notices where possible.",
+          "verification_status": "Needs verification"
+        },
+        {
+          "date_item": "Conference dates",
+          "timing": "Needs verification",
+          "source": "Official NeurIPS website",
+          "criterion_covered": "Monitoring Value",
+          "update_note": "Annual check at start of each cycle.",
+          "verification_status": "Needs verification"
+        }
+      ],
+      "departmental_relevance": [
+        {
+          "research_focus_area": "Machine Learning",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Core NeurIPS domain and primary venue for frontier ML work.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "AI for Science & Discovery",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Relevant through scientific machine learning, AI for discovery workflows, and cross-disciplinary modeling.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "Computer Vision",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Strong overlap through generative vision, multimodal AI, and benchmark work.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "Robotics",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Relevant through RL, agents, simulation, and embodied AI.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "Natural Language Processing",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Strong overlap through language modeling, evaluation, reasoning, and alignment work.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "Multimodal Learning",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Relevant through joint vision-language, audio-language, and multimodal agent systems.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "Ethics, Governance & Responsible AI",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Present through fairness, accountability, transparency, and governance-related evaluation work.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "Mathematical & Theoretical Foundations",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Relevant through optimization, learning theory, generalization, and probabilistic foundations.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "Data Mining & Information Systems",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Relevant where large-scale data, retrieval, recommendation, and information workflows intersect with modern ML.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "Foundation Models & Large Language Models",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "One of the strongest current overlap areas for NeurIPS, especially for scaling, evaluation, reasoning, and deployment questions.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "Human-AI Interaction & Design",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Relevant through interactive systems, evaluation design, human feedback, and tool-use interfaces.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "Multi-Agent Systems",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Increasingly relevant through coordination, planning, simulation, and agentic benchmark work.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "AI Safety & Alignment",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Highly relevant through robustness, interpretability, alignment, evaluation, and trustworthy AI themes.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "Knowledge Representation",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Relevant where structured reasoning, symbolic methods, and knowledge-grounded modeling appear in accepted work.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "AI Agents & Autonomous Systems",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Relevant through autonomous decision-making, embodied systems, and agent workflow research.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "Reasoning under Uncertainty",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Important through Bayesian methods, probabilistic inference, decision-making, and uncertainty estimation.",
+          "verification_status": "Provisional internal assessment"
+        },
+        {
+          "research_focus_area": "Speech & Audio Processing",
+          "criterion_covered": "Research Area Fit; MBZUAI Relevance",
+          "strategic_rationale": "Relevant where audio-language, speech modeling, multimodal perception, and generative audio research appear.",
+          "verification_status": "Provisional internal assessment"
+        }
+      ],
+      "trending_topic_highlights": [
+        {
+          "rank": "#1",
+          "topic": "Large Language Models",
+          "share": "38% - Needs verification"
+        },
+        {
+          "rank": "#2",
+          "topic": "Diffusion Models",
+          "share": "20% - Needs verification"
+        },
+        {
+          "rank": "#3",
+          "topic": "Multimodal Learning",
+          "share": "17% - Needs verification"
+        }
+      ],
+      "trending_topics": [
+        {
+          "topic": "Foundation Models and LLMs",
+          "share_of_papers": "Needs verification",
+          "representative_papers": "Needs verification",
+          "strategic_signal": "Core signal for model architecture, evaluation, and alignment shifts.",
+          "methodology_note": "Keyword extraction and manual validation required before percentages are used.",
+          "source": "OpenReview, proceedings, NeurIPS blog",
+          "verification_status": "Needs verification"
+        },
+        {
+          "topic": "Generative AI",
+          "share_of_papers": "Needs verification",
+          "representative_papers": "Needs verification",
+          "strategic_signal": "Tracks multimodal generation, diffusion, and synthetic-data momentum.",
+          "methodology_note": "Keyword extraction and manual validation required before percentages are used.",
+          "source": "OpenReview, proceedings, Papers with Code",
+          "verification_status": "Needs verification"
+        },
+        {
+          "topic": "Reinforcement Learning and Agents",
+          "share_of_papers": "Needs verification",
+          "representative_papers": "Needs verification",
+          "strategic_signal": "Supports robotics, autonomy, and agentic AI monitoring.",
+          "methodology_note": "Keyword extraction and manual validation required before percentages are used.",
+          "source": "OpenReview, proceedings",
+          "verification_status": "Needs verification"
+        },
+        {
+          "topic": "AI Safety, Robustness and Alignment",
+          "share_of_papers": "Needs verification",
+          "representative_papers": "Needs verification",
+          "strategic_signal": "Informs trustworthy AI strategy and benchmark needs.",
+          "methodology_note": "Keyword extraction and manual validation required before percentages are used.",
+          "source": "Proceedings, workshops, tutorials",
+          "verification_status": "Needs verification"
+        },
+        {
+          "topic": "Scientific AI / AI for Science",
+          "share_of_papers": "Needs verification",
+          "representative_papers": "Needs verification",
+          "strategic_signal": "Supports scientific AI and healthcare relevance tracking.",
+          "methodology_note": "Keyword extraction and manual validation required before percentages are used.",
+          "source": "Proceedings, workshops",
+          "verification_status": "Needs verification"
+        }
+      ],
+      "review_process_quality": [
+        {
+          "dimension": "Main-track review process",
+          "current_status": "Needs verification",
+          "relevance_to_assessment": "Selectivity & Scale; Paper Quality; Monitoring Value",
+          "notes": "Use official NeurIPS reviewer and area-chair guidance as primary sources.",
+          "source": "NeurIPS official reviewing materials",
+          "verification_status": "Needs verification"
+        },
+        {
+          "dimension": "Area Chair count",
+          "current_status": "Needs verification",
+          "relevance_to_assessment": "Selectivity & Scale; Monitoring Value",
+          "notes": "Do not report unverified Area Chair counts as fact.",
+          "source": "Official NeurIPS committee pages",
+          "verification_status": "Needs verification"
+        },
+        {
+          "dimension": "Senior Area Chair count",
+          "current_status": "Needs verification",
+          "relevance_to_assessment": "Selectivity & Scale; Monitoring Value",
+          "notes": "Do not report unverified Senior Area Chair counts as fact.",
+          "source": "Official NeurIPS committee pages",
+          "verification_status": "Needs verification"
+        },
+        {
+          "dimension": "Reviewer consistency / lottery effect",
+          "current_status": "Needs verification",
+          "relevance_to_assessment": "Paper Quality; Monitoring Value",
+          "notes": "If used, cite the NeurIPS 2021 consistency experiment rather than a generic claim.",
+          "source": "NeurIPS peer-review quality studies",
+          "verification_status": "Needs verification"
+        },
+        {
+          "dimension": "AI-assisted review risk",
+          "current_status": "Peer-review risk indicator only",
+          "relevance_to_assessment": "Paper Quality; Monitoring Value",
+          "notes": "The well-known AI-assisted review claim is from ICLR 2024, not a NeurIPS-specific metric.",
+          "source": "Peer-review quality studies and conference-policy analysis",
+          "verification_status": "Contextual only"
+        }
+      ],
+      "cost_logistics": [
+        {
+          "item": "Registration cost",
+          "current_value": "Needs verification",
+          "source": "Official NeurIPS registration page",
+          "criterion_covered": "Monitoring Value / Operational Planning",
+          "verification_status": "Needs verification"
+        },
+        {
+          "item": "Location",
+          "current_value": "Needs verification",
+          "source": "Official NeurIPS website",
+          "criterion_covered": "Monitoring Value / Operational Planning",
+          "verification_status": "Needs verification"
+        },
+        {
+          "item": "Travel and accommodation planning",
+          "current_value": "Needs verification",
+          "source": "Official venue logistics pages",
+          "criterion_covered": "Monitoring Value / Operational Planning",
+          "verification_status": "Needs verification"
+        }
+      ],
+      "mbzuai_university_performance": [
+        {
+          "year": "2020",
+          "papers_submitted": "Needs verification",
+          "papers_accepted": "3",
+          "acceptance_rate": "Needs verification",
+          "faculty_authors": "1",
+          "student_first_authors": "Needs verification",
+          "area_chairs": "Needs verification",
+          "best_paper_awards": "Needs verification",
+          "criterion_covered": "MBZUAI Participation",
+          "source": "MBZUAI_CSRankings_Top_Conference_2020_2026.xlsx, Counted Papers sheet; deduplicated published-paper count",
+          "verification_status": "Recorded from workbook"
+        },
+        {
+          "year": "2021",
+          "papers_submitted": "Needs verification",
+          "papers_accepted": "23",
+          "acceptance_rate": "Needs verification",
+          "faculty_authors": "8",
+          "student_first_authors": "Needs verification",
+          "area_chairs": "Needs verification",
+          "best_paper_awards": "Needs verification",
+          "criterion_covered": "MBZUAI Participation",
+          "source": "MBZUAI_CSRankings_Top_Conference_2020_2026.xlsx, Counted Papers sheet; deduplicated published-paper count",
+          "verification_status": "Recorded from workbook"
+        },
+        {
+          "year": "2022",
+          "papers_submitted": "Needs verification",
+          "papers_accepted": "48",
+          "acceptance_rate": "Needs verification",
+          "faculty_authors": "15",
+          "student_first_authors": "Needs verification",
+          "area_chairs": "Needs verification",
+          "best_paper_awards": "Needs verification",
+          "criterion_covered": "MBZUAI Participation",
+          "source": "MBZUAI_CSRankings_Top_Conference_2020_2026.xlsx, Counted Papers sheet; deduplicated published-paper count",
+          "verification_status": "Recorded from workbook"
+        },
+        {
+          "year": "2023",
+          "papers_submitted": "Needs verification",
+          "papers_accepted": "57",
+          "acceptance_rate": "Needs verification",
+          "faculty_authors": "24",
+          "student_first_authors": "Needs verification",
+          "area_chairs": "Needs verification",
+          "best_paper_awards": "Needs verification",
+          "criterion_covered": "MBZUAI Participation",
+          "source": "MBZUAI_CSRankings_Top_Conference_2020_2026.xlsx, Counted Papers sheet; deduplicated published-paper count",
+          "verification_status": "Recorded from workbook"
+        },
+        {
+          "year": "2024",
+          "papers_submitted": "Needs verification",
+          "papers_accepted": "64",
+          "acceptance_rate": "Needs verification",
+          "faculty_authors": "30",
+          "student_first_authors": "Needs verification",
+          "area_chairs": "Needs verification",
+          "best_paper_awards": "Needs verification",
+          "criterion_covered": "MBZUAI Participation",
+          "source": "MBZUAI_CSRankings_Top_Conference_2020_2026.xlsx, Counted Papers sheet; deduplicated published-paper count",
+          "verification_status": "Recorded from workbook"
+        },
+        {
+          "year": "2025",
+          "papers_submitted": "Needs verification",
+          "papers_accepted": "77",
+          "acceptance_rate": "Needs verification",
+          "faculty_authors": "40",
+          "student_first_authors": "Needs verification",
+          "area_chairs": "Needs verification",
+          "best_paper_awards": "Needs verification",
+          "criterion_covered": "MBZUAI Participation",
+          "source": "MBZUAI_CSRankings_Top_Conference_2020_2026.xlsx, Counted Papers sheet; deduplicated published-paper count",
+          "verification_status": "Recorded from workbook"
+        }
+      ],
+      "competitive_benchmarking": [
+        {
+          "institution_or_lab": "Carnegie Mellon University",
+          "paper_count": "156",
+          "sector": "Academia",
+          "comparison_note": "Largest publicly reported university count in the current dashboard sample; CMU's venue post frames this as researchers presenting 156 papers at NeurIPS 2025.",
+          "criterion_covered": "Author & Affiliation Background; Industry vs Academia Split; Competitive Benchmarking",
+          "source": "CMU Machine Learning Blog, NeurIPS 2025 post",
+          "verification_status": "Publicly reported institution count"
+        },
+        {
+          "institution_or_lab": "University of Pennsylvania (ASSET Center)",
+          "paper_count": "29",
+          "sector": "Academia",
+          "comparison_note": "Publicly reported accepted-paper list from a university AI center; useful benchmark for high-output academic hubs, though not a full university-wide normalization.",
+          "criterion_covered": "Author & Affiliation Background; Industry vs Academia Split; Competitive Benchmarking",
+          "source": "ASSET Center at the University of Pennsylvania, NeurIPS 2025 accepted papers page",
+          "verification_status": "Publicly reported center-level count"
+        },
+        {
+          "institution_or_lab": "University of British Columbia",
+          "paper_count": "14 main-conference papers",
+          "sector": "Academia",
+          "comparison_note": "UBC Computer Science reported 14 main-conference papers and four additional workshop papers; main-conference count is used here for a cleaner NeurIPS comparison.",
+          "criterion_covered": "Author & Affiliation Background; Industry vs Academia Split; Competitive Benchmarking",
+          "source": "UBC Computer Science NeurIPS 2025 news post",
+          "verification_status": "Publicly reported department-level count"
+        },
+        {
+          "institution_or_lab": "Nanjing University",
+          "paper_count": "9",
+          "sector": "Academia",
+          "comparison_note": "Publicly reported by the university's Large Model Innovation Center; useful signal for fast-growing Asia-based university presence in NeurIPS.",
+          "criterion_covered": "Author & Affiliation Background; Industry vs Academia Split; Competitive Benchmarking",
+          "source": "Nanjing University Large Model Innovation Center post",
+          "verification_status": "Publicly reported center-level count"
+        },
+        {
+          "institution_or_lab": "Technical University of Munich",
+          "paper_count": "1",
+          "sector": "Academia",
+          "comparison_note": "Publicly reported by an individual lab page; included to keep a visible Europe-based university datapoint on the dashboard while fuller normalization remains pending.",
+          "criterion_covered": "Author & Affiliation Background; Industry vs Academia Split; Competitive Benchmarking",
+          "source": "TUM lab news post on ICCV and NeurIPS 2025 acceptances",
+          "verification_status": "Publicly reported lab-level count"
+        },
+        {
+          "institution_or_lab": "University of Mannheim",
+          "paper_count": "1 oral paper",
+          "sector": "Academia",
+          "comparison_note": "Included as a Europe-based oral-acceptance datapoint from an official university announcement; not intended as a comprehensive Europe ranking.",
+          "criterion_covered": "Author & Affiliation Background; Industry vs Academia Split; Competitive Benchmarking",
+          "source": "University of Mannheim news post",
+          "verification_status": "Publicly reported university count"
+        }
+      ],
+      "author_background_analysis": {
+        "verified_author_profiles": [
+          {
+            "author": "Kun Zhang",
+            "background": "MBZUAI faculty; Non-Standing",
+            "university_affiliation": "MBZUAI; previously Carnegie Mellon University; Max Planck Institute for Intelligent Systems; University of Helsinki",
+            "expertise": "Causal discovery and inference, causal representation learning, and machine learning under data heterogeneity",
+            "geography": "United Arab Emirates",
+            "sector": "Academia",
+            "accepted_papers": "43",
+            "verification_status": "Expertise verified from official MBZUAI faculty page; paper count recorded from workbook"
+          },
+          {
+            "author": "Tongliang Liu",
+            "background": "MBZUAI faculty; Non-Standing",
+            "university_affiliation": "MBZUAI; also University of Sydney; visiting professor at University of Science and Technology of China; visiting scientist at RIKEN AIP",
+            "expertise": "Trustworthy machine learning, noisy-label learning, adversarial learning, transfer learning, unsupervised learning, and statistical deep learning theory",
+            "geography": "United Arab Emirates",
+            "sector": "Academia",
+            "accepted_papers": "43",
+            "verification_status": "Expertise verified from official MBZUAI faculty page; paper count recorded from workbook"
+          },
+          {
+            "author": "Michael Jordan",
+            "background": "MBZUAI faculty; Non-Standing",
+            "university_affiliation": "MBZUAI; University of California, Berkeley",
+            "expertise": "Machine learning bridging statistics, cognition, biology, and social science; Bayesian networks, variational inference, and expectation-maximization methods",
+            "geography": "United Arab Emirates",
+            "sector": "Academia",
+            "accepted_papers": "37",
+            "verification_status": "Expertise verified from official MBZUAI faculty page; paper count recorded from workbook"
+          },
+          {
+            "author": "Eric Xing",
+            "background": "MBZUAI faculty; Standing - Tenured",
+            "university_affiliation": "MBZUAI; previously Carnegie Mellon University; visiting roles at Stanford University and Facebook AI Research",
+            "expertise": "Statistical machine learning, large-scale computational systems, reasoning and decision-making, healthcare AI, and computational biology",
+            "geography": "United Arab Emirates",
+            "sector": "Academia",
+            "accepted_papers": "26",
+            "verification_status": "Expertise verified from official MBZUAI faculty page; paper count recorded from workbook"
+          },
+          {
+            "author": "Mingming Gong",
+            "background": "MBZUAI faculty; Non-Standing",
+            "university_affiliation": "MBZUAI; University of Melbourne; previously University of Pittsburgh and Carnegie Mellon University",
+            "expertise": "Causal structure learning, transferability, robustness, interpretability, and applications in computer vision, biomedical science, and robotics",
+            "geography": "United Arab Emirates",
+            "sector": "Academia",
+            "accepted_papers": "18",
+            "verification_status": "Expertise verified from official MBZUAI faculty page; paper count recorded from workbook"
+          },
+          {
+            "author": "Xiaodan Liang",
+            "background": "MBZUAI faculty; Standing - Tenured",
+            "university_affiliation": "MBZUAI; Sun Yat-sen University; previously Carnegie Mellon University",
+            "expertise": "Interpretable and explainable neural-symbolic reasoning for vision, cross-modal understanding, robotic interaction, and digital humans",
+            "geography": "United Arab Emirates",
+            "sector": "Academia",
+            "accepted_papers": "15",
+            "verification_status": "Expertise verified from official MBZUAI faculty page; paper count recorded from workbook"
+          },
+          {
+            "author": "Le Song",
+            "background": "MBZUAI faculty; Standing - Tenured",
+            "university_affiliation": "MBZUAI; previously Georgia Institute of Technology; Google Research; Carnegie Mellon University; National ICT Australia",
+            "expertise": "Machine learning for complex and dynamic data, structured prediction, neuro-symbolic integration, AI for healthcare, and drug design",
+            "geography": "United Arab Emirates",
+            "sector": "Academia",
+            "accepted_papers": "14",
+            "verification_status": "Expertise verified from official MBZUAI faculty page; paper count recorded from workbook"
+          },
+          {
+            "author": "Eric Moulines",
+            "background": "MBZUAI faculty; Standing - Tenured",
+            "university_affiliation": "MBZUAI; École Polytechnique; previously Télécom ParisTech",
+            "expertise": "High-dimensional Monte Carlo sampling, stochastic optimization, generative models, uncertainty quantification, Bayesian inverse problems, and control of complex systems",
+            "geography": "United Arab Emirates",
+            "sector": "Academia",
+            "accepted_papers": "14",
+            "verification_status": "Expertise verified from official MBZUAI faculty page; paper count recorded from workbook"
+          },
+          {
+            "author": "Salman Khan",
+            "background": "MBZUAI faculty; Standing - Tenured",
+            "university_affiliation": "MBZUAI; honorary lecturer at Australian National University; previously Data61-CSIRO, National ICT Australia, and Inception Institute of Artificial Intelligence",
+            "expertise": "Computer vision and machine learning, zero- and few-shot learning, adversarial robustness, and continual lifelong learning for vision",
+            "geography": "United Arab Emirates",
+            "sector": "Academia",
+            "accepted_papers": "13",
+            "verification_status": "Expertise verified from official MBZUAI faculty page; paper count recorded from workbook"
+          },
+          {
+            "author": "Fahad Khan",
+            "background": "MBZUAI faculty; Standing - Tenured",
+            "university_affiliation": "MBZUAI; previously Linköping University; Inception Institute of Artificial Intelligence; Autonomous University of Barcelona; Chalmers University of Technology",
+            "expertise": "Computer vision for object recognition, detection, segmentation, tracking, action recognition, and visual learning with limited supervision",
+            "geography": "United Arab Emirates",
+            "sector": "Academia",
+            "accepted_papers": "12",
+            "verification_status": "Expertise verified from official MBZUAI faculty page; paper count recorded from workbook"
+          }
+        ],
+        "top_institutions": [
+          {
+            "institution": "Carnegie Mellon University",
+            "papers": "156",
+            "main_areas": "Machine learning, computer vision, reinforcement learning, optimization, and probabilistic methods across the official CMU NeurIPS 2025 showcase",
+            "verification_status": "Publicly reported university count",
+            "data_sensitivity": "Low"
+          },
+          {
+            "institution": "University of Pennsylvania (ASSET Center)",
+            "papers": "29",
+            "main_areas": "Safe AI, scientific AI, reinforcement learning, multimodal learning, and uncertainty work listed on the center's accepted-papers page",
+            "verification_status": "Publicly reported center-level count",
+            "data_sensitivity": "Low"
+          },
+          {
+            "institution": "University of British Columbia",
+            "papers": "14 main-conference papers",
+            "main_areas": "Uncertainty, computer vision, active learning, reinforcement learning, and diffusion safety in the official UBC Computer Science roundup",
+            "verification_status": "Publicly reported department-level count",
+            "data_sensitivity": "Low"
+          },
+          {
+            "institution": "Nanjing University",
+            "papers": "9",
+            "main_areas": "Foundation models, continual learning, video understanding, and multimodal systems from the university's Large Model Innovation Center post",
+            "verification_status": "Publicly reported center-level count",
+            "data_sensitivity": "Low"
+          },
+          {
+            "institution": "Technical University of Munich",
+            "papers": "1",
+            "main_areas": "Embodied perception and surgical activity understanding from the official TUM lab announcement",
+            "verification_status": "Publicly reported lab-level count",
+            "data_sensitivity": "Low"
+          },
+          {
+            "institution": "University of Mannheim",
+            "papers": "1 oral paper",
+            "main_areas": "Optimization and representation learning from the university's official oral-acceptance announcement",
+            "verification_status": "Publicly reported university count",
+            "data_sensitivity": "Low"
+          }
+        ],
+        "industry_vs_academia_split": [
+          {
+            "category": "Global accepted-author baseline",
+            "details": "The public NeurIPS 2025 accepted-papers dataset reports 5,772 accepted papers, 23,704 unique authors, and 33,878 total author slots, which is the current global scale anchor for this section.",
+            "verification_status": "Recorded from public accepted-papers dataset",
+            "data_sensitivity": "Low"
+          },
+          {
+            "category": "Academia-led sample",
+            "details": "Public university and university-center pages report strong academic presence, including Carnegie Mellon University (156), University of Pennsylvania ASSET (29), University of British Columbia (14 main-conference papers), and Nanjing University (9).",
+            "verification_status": "Publicly reported sample; not a full normalized sector split",
+            "data_sensitivity": "Low"
+          },
+          {
+            "category": "Industry and research-lab sample",
+            "details": "Public industry pages show major non-university presence as well, including Microsoft Research (over 150 accepted papers), NTT Group (14), and RIKEN AIP (46), indicating that NeurIPS remains strongly mixed across academia, industry, and public research institutes.",
+            "verification_status": "Publicly reported sample; not a full normalized sector split",
+            "data_sensitivity": "Low"
+          },
+          {
+            "category": "Collaboration signal",
+            "details": "The CMU NeurIPS 2025 roundup explicitly highlights frequent collaborator institutions, reinforcing that many accepted papers span cross-institution teams rather than single-site authorship.",
+            "verification_status": "Observed in official institution roundup",
+            "data_sensitivity": "Low"
+          }
+        ],
+        "geographical_distribution": [
+          {
+            "region_or_country": "North America",
+            "papers": "Publicly reported accepted-paper counts include Carnegie Mellon University (156), University of Pennsylvania ASSET (29), and University of British Columbia (14 main-conference papers).",
+            "verification_status": "Publicly reported sample; not a full regional count",
+            "data_sensitivity": "Low"
+          },
+          {
+            "region_or_country": "Asia",
+            "papers": "Publicly reported accepted-paper counts include Nanjing University (9), NTT Group (14), and RIKEN AIP (46), showing strong Asia-based presence across both universities and research institutes.",
+            "verification_status": "Publicly reported sample; not a full regional count",
+            "data_sensitivity": "Low"
+          },
+          {
+            "region_or_country": "Europe",
+            "papers": "Official university pages confirm Europe-based accepted-paper presence, including Technical University of Munich (1) and University of Mannheim (1 oral paper).",
+            "verification_status": "Publicly reported sample; not a full regional count",
+            "data_sensitivity": "Low"
+          },
+          {
+            "region_or_country": "Global normalization status",
+            "papers": "A true country- and region-level distribution still requires affiliation extraction and normalization across all accepted papers from OpenReview or proceedings metadata.",
+            "verification_status": "Needs verification",
+            "data_sensitivity": "Low"
+          }
+        ],
+        "author_career_stage": [
+          {
+            "analysis_scope": "Advanced / time-intensive analysis",
+            "details": "Career stage should only be used if verified through official or public professional profiles.",
+            "verification_status": "Needs verification",
+            "data_sensitivity": "Moderate"
+          }
+        ],
+        "prior_publication_track_record": [
+          {
+            "analysis_scope": "Advanced / time-intensive analysis",
+            "details": "The internal workbook records 272 MBZUAI-linked accepted NeurIPS papers from 2020-2025 and 50 distinct matched faculty authors. The most recurring matched faculty are Kun Zhang and Tongliang Liu (43 papers each), Michael Jordan (37), and Eric Xing (26).",
+            "verification_status": "Recorded from workbook",
+            "data_sensitivity": "Moderate"
+          }
+        ],
+        "gender_diversity_metrics": [
+          {
+            "analysis_scope": "Optional / privacy-sensitive / aggregate only",
+            "details": "Do not infer gender, ethnicity, nationality, or personal traits from names.",
+            "verification_status": "Needs verification",
+            "data_sensitivity": "High"
+          }
+        ],
+        "coauthorship_patterns": [
+          {
+            "pattern": "Repeated MBZUAI faculty collaboration",
+            "details": "46 of 272 MBZUAI-linked accepted NeurIPS papers involve two or more matched MBZUAI faculty authors.",
+            "verification_status": "Recorded from workbook",
+            "data_sensitivity": "Low"
+          },
+          {
+            "pattern": "Most frequent matched-faculty pairs",
+            "details": "Fahad Khan + Salman Khan (9 papers), Kun Zhang + Mingming Gong (9), Mingming Gong + Tongliang Liu (6), and Eric Xing + Kun Zhang (5).",
+            "verification_status": "Recorded from workbook",
+            "data_sensitivity": "Low"
+          },
+          {
+            "pattern": "Typical author team size",
+            "details": "MBZUAI-linked accepted NeurIPS papers average 6.74 authors per paper, with a median of 6.",
+            "verification_status": "Recorded from workbook",
+            "data_sensitivity": "Low"
+          }
+        ],
+        "educational_background": [
+          {
+            "analysis_scope": "Advanced / time-intensive analysis",
+            "details": "Use verified public bios or internal records only.",
+            "verification_status": "Needs verification",
+            "data_sensitivity": "Moderate"
+          }
+        ],
+        "funding_sources": [
+          {
+            "analysis_scope": "Advanced / time-intensive analysis",
+            "details": "Use acknowledgments and public funding metadata only after source review.",
+            "verification_status": "Needs verification",
+            "data_sensitivity": "Moderate"
+          }
+        ]
+      },
+      "historical_trends": [
+        {
+          "year": "2025",
+          "submissions": "21,575",
+          "acceptance_rate": "~24.5%",
+          "h5_index": "Needs verification",
+          "trend_note": "Submission scale remains exceptionally high, reinforcing NeurIPS as a flagship and highly competitive venue.",
+          "criterion_covered": "Selectivity & Scale; Citation Impact; Trend Signal",
+          "verification_status": "Needs verification"
+        },
+        {
+          "year": "2024",
+          "submissions": "15,671 main track",
+          "acceptance_rate": "25.8% main track",
+          "h5_index": "Needs verification",
+          "trend_note": "Main-track scale alone indicates a heavy review burden and very large field attention.",
+          "criterion_covered": "Selectivity & Scale; Citation Impact; Trend Signal",
+          "verification_status": "Needs verification"
+        }
+      ],
+      "alerts_automation": [
+        {
+          "source": "NeurIPS official website",
+          "what_to_track": "Calls, dates, policy changes, committee pages, accepted-paper releases",
+          "criterion_covered": "Monitoring Value",
+          "owner_notes": "Venue intelligence owner"
+        },
+        {
+          "source": "NeurIPS blog",
+          "what_to_track": "Official announcements, track updates, reproducibility and evaluation changes",
+          "criterion_covered": "Monitoring Value",
+          "owner_notes": "Venue intelligence owner"
+        },
+        {
+          "source": "OpenReview",
+          "what_to_track": "Submissions, decisions, affiliations where available",
+          "criterion_covered": "Monitoring Value",
+          "owner_notes": "Data analyst"
+        },
+        {
+          "source": "Google Scholar Alerts",
+          "what_to_track": "Citation changes for MBZUAI and priority papers",
+          "criterion_covered": "Monitoring Value",
+          "owner_notes": "Use alerts carefully; do not scrape aggressively"
+        },
+        {
+          "source": "Semantic Scholar alerts",
+          "what_to_track": "Citation and author-profile updates",
+          "criterion_covered": "Monitoring Value",
+          "owner_notes": "Data analyst"
+        },
+        {
+          "source": "OpenAlex",
+          "what_to_track": "Institution metadata and citation changes",
+          "criterion_covered": "Monitoring Value",
+          "owner_notes": "Data analyst"
+        },
+        {
+          "source": "Papers with Code",
+          "what_to_track": "Code, datasets, benchmarks, and SOTA-linked papers",
+          "criterion_covered": "Monitoring Value",
+          "owner_notes": "Reproducibility analyst"
+        }
+      ],
+      "data_collection_automation_guide": [
+        {
+          "source_or_api": "OpenReview API",
+          "use_case": "Submissions, decisions, author affiliations where available, forum metadata",
+          "notes": "Respect venue policies and API limits."
+        },
+        {
+          "source_or_api": "Semantic Scholar API",
+          "use_case": "Citation counts, paper metadata, author profiles",
+          "notes": "Use for citation enrichment and verify ambiguous author records."
+        },
+        {
+          "source_or_api": "OpenAlex API",
+          "use_case": "Works, institutions, authorship, citations",
+          "notes": "Useful for institution, geography, and sector analytics."
+        },
+        {
+          "source_or_api": "DBLP",
+          "use_case": "Proceedings metadata and author disambiguation support",
+          "notes": "Strong bibliographic source; affiliation coverage may be incomplete."
+        },
+        {
+          "source_or_api": "Papers with Code",
+          "use_case": "Code, datasets, benchmarks, leaderboard links",
+          "notes": "Useful for adoption and reproducibility tracking."
+        },
+        {
+          "source_or_api": "Manual verification fields",
+          "use_case": "Source URL, date checked, analyst, confidence, notes",
+          "notes": "Required for uncertain records."
+        }
+      ],
+      "data_collection_warnings": [
+        "Google Scholar has no official public API; do not scrape aggressively.",
+        "Do not collect sensitive personal data.",
+        "Mark uncertain records as Needs verification.",
+        "Do not infer personal or protected attributes from names."
+      ],
+      "update_schedule_summary": [
+        {
+          "data_category": "Basic venue information",
+          "update_frequency": "Annual",
+          "best_time_to_update": "Start of conference cycle",
+          "source": "NeurIPS official website"
+        },
+        {
+          "data_category": "Submission and acceptance statistics",
+          "update_frequency": "Annual / when released",
+          "best_time_to_update": "After official statistics or fact sheet",
+          "source": "NeurIPS official statistics and fact sheet"
+        },
+        {
+          "data_category": "Prestige and citation metrics",
+          "update_frequency": "Quarterly or annual",
+          "best_time_to_update": "After Google Scholar Metrics refresh and citation export",
+          "source": "Google Scholar Metrics, Semantic Scholar, OpenAlex"
+        },
+        {
+          "data_category": "Adoption and reproducibility",
+          "update_frequency": "Monthly for priority papers",
+          "best_time_to_update": "After proceedings and code/model releases",
+          "source": "Papers with Code, GitHub, Hugging Face, OpenReview"
+        },
+        {
+          "data_category": "MBZUAI participation",
+          "update_frequency": "Each cycle",
+          "best_time_to_update": "After decision notifications and proceedings release",
+          "source": "MBZUAI internal records, OpenReview, proceedings"
+        },
+        {
+          "data_category": "Author and affiliation analytics",
+          "update_frequency": "Annual plus targeted refreshes",
+          "best_time_to_update": "After proceedings release and institution normalization",
+          "source": "OpenReview, proceedings, OpenAlex, Semantic Scholar"
+        },
+        {
+          "data_category": "Industry vs academia split",
+          "update_frequency": "Annual",
+          "best_time_to_update": "After affiliation classification is verified",
+          "source": "OpenReview, proceedings, OpenAlex"
+        }
+      ],
+      "quick_reference_sources": [
+        {
+          "group": "Official venue information",
+          "items": [
+            "NeurIPS official website",
+            "NeurIPS blog",
+            "NeurIPS proceedings",
+            "Official NeurIPS CFP and key-date pages"
+          ]
+        },
+        {
+          "group": "Submission and acceptance statistics",
+          "items": [
+            "Official NeurIPS statistics",
+            "NeurIPS 2024 fact sheet",
+            "Official program chair reports"
+          ]
+        },
+        {
+          "group": "Ranking and prestige metrics",
+          "items": [
+            "Google Scholar Metrics",
+            "CORE/ICORE conference ranking portal",
+            "CSRankings"
+          ]
+        },
+        {
+          "group": "Paper and proceedings data",
+          "items": [
+            "OpenReview",
+            "NeurIPS proceedings",
+            "DBLP"
+          ]
+        },
+        {
+          "group": "Citation and adoption data",
+          "items": [
+            "Semantic Scholar",
+            "OpenAlex",
+            "Papers with Code",
+            "Verified GitHub and Hugging Face links"
+          ]
+        },
+        {
+          "group": "Author and affiliation data",
+          "items": [
+            "OpenReview affiliations where available",
+            "OpenAlex institution metadata",
+            "Semantic Scholar author profiles",
+            "DBLP author records"
+          ]
+        },
+        {
+          "group": "MBZUAI and internal participation",
+          "items": [
+            "MBZUAI internal publication records",
+            "MBZUAI faculty CVs and verified affiliation records",
+            "Official program and committee pages"
+          ]
+        },
+        {
+          "group": "Peer-review quality studies",
+          "items": [
+            "Official NeurIPS reviewer guidance",
+            "Official NeurIPS committee materials",
+            "Peer-review quality studies relevant to NeurIPS process analysis"
+          ]
+        }
+      ]
+    }
+  ]
+}

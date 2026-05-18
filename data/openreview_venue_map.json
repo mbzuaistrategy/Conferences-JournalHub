@@ -1,0 +1,15 @@
+{
+  "_comment": "Update this file to add supported venue/year mappings for the OpenReview fetch script. Keep uncertain invitation IDs or note venue IDs as 'Needs verification' until they are confirmed in OpenReview.",
+  "venues": [
+    {
+      "venue": "NeurIPS",
+      "year": 2025,
+      "group_id": "NeurIPS.cc/2025",
+      "note_venueid": "NeurIPS.cc/2025/Conference",
+      "accepted_invitation_id": "Needs verification",
+      "decision_invitation_id": "Needs verification",
+      "verification_status": "Needs verification",
+      "notes": "Use the OpenReview venue group for the cycle. The accepted-paper note venueid is stored separately because some venues publish accepted papers under a /Conference suffix."
+    }
+  ]
+}

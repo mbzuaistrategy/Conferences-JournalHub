@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Academic Venue Intelligence Hub</title>
+    <link rel="stylesheet" href="styles.css?v=20260517-3">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MBZUAI Strategy Intelligence</p>
+        <h1>Academic Venue Intelligence Hub</h1>
+      </div>
+      <div class="topbar-links">
+        <a class="text-link" href="data-sources.html">Data Sources</a>
+        <a class="text-link" href="../README.md">Data Guide</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="summary-grid" aria-label="Venue KPIs">
+        <article class="kpi-card">
+          <span>Total venues</span>
+          <strong id="totalVenues">--</strong>
+        </article>
+        <article class="kpi-card">
+          <span>Tier 1 venues</span>
+          <strong id="tierOneVenues">--</strong>
+        </article>
+        <article class="kpi-card">
+          <span>Average h5-index</span>
+          <strong id="averageH5">--</strong>
+        </article>
+        <article class="kpi-card attention">
+          <span>Needs verification</span>
+          <strong id="needsVerification">--</strong>
+        </article>
+      </section>
+
+      <section class="toolbar" aria-label="Filters">
+        <label>
+          Venue search
+          <input id="searchFilter" type="search" placeholder="Search venue name">
+        </label>
+        <label>
+          Field
+          <select id="fieldFilter">
+            <option value="">All fields</option>
+            <option value="Machine Learning">Machine Learning</option>
+            <option value="AI for Science &amp; Discovery">AI for Science &amp; Discovery</option>
+            <option value="Computer Vision">Computer Vision</option>
+            <option value="Robotics">Robotics</option>
+            <option value="Natural Language Processing">Natural Language Processing</option>
+            <option value="Multimodal Learning">Multimodal Learning</option>
+            <option value="Ethics, Governance &amp; Responsible AI">Ethics, Governance &amp; Responsible AI</option>
+            <option value="Mathematical &amp; Theoretical Foundations">Mathematical &amp; Theoretical Foundations</option>
+            <option value="Data Mining &amp; Information Systems">Data Mining &amp; Information Systems</option>
+            <option value="Foundation Models &amp; Large-Scale AI">Foundation Models &amp; Large-Scale AI</option>
+            <option value="Human-AI Interaction &amp; Design">Human-AI Interaction &amp; Design</option>
+            <option value="Multi-Agent Systems">Multi-Agent Systems</option>
+            <option value="AI Safety &amp; Alignment">AI Safety &amp; Alignment</option>
+            <option value="Knowledge Representation &amp; Reasoning">Knowledge Representation &amp; Reasoning</option>
+            <option value="AI Agents &amp; Autonomous Systems">AI Agents &amp; Autonomous Systems</option>
+            <option value="Reasoning under Uncertainty">Reasoning under Uncertainty</option>
+            <option value="Speech &amp; Audio Processing">Speech &amp; Audio Processing</option>
+            <option value="Game Theory &amp; Computational Economics">Game Theory &amp; Computational Economics</option>
+          </select>
+        </label>
+        <label>
+          Venue type
+          <select id="typeFilter">
+            <option value="">All types</option>
+            <option value="Conference">Conference</option>
+            <option value="Journal">Journal</option>
+            <option value="Distinction">Distinction</option>
+          </select>
+        </label>
+        <label>
+          Tier
+          <select id="tierFilter">
+            <option value="">All tiers</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Venue Map</p>
+            <h2>Research Prestige Map: Venues, Journals &amp; Distinctions</h2>
+          </div>
+        </div>
+        <p class="section-note">Use filters to view conferences, journals, or distinctions by tier, field, year, or search term.</p>
+        <div class="treemap-toolbar treemap-filter-bar">
+          <label class="treemap-search">
+            Search
+            <input id="treemapSearchFilter" type="search" placeholder="Search by venue, author, paper title, year, topic, institution…">
+          </label>
+          <label>
+            Venue Type
+            <select id="treemapTypeFilter">
+              <option value="">All</option>
+            </select>
+          </label>
+          <label>
+            Filter by Tier
+            <select id="treemapTierFilter">
+              <option value="">All tiers</option>
+            </select>
+          </label>
+          <label>
+            Date / Year
+            <select id="treemapYearFilter">
+              <option value="">All years</option>
+            </select>
+          </label>
+          <div class="treemap-filter-actions">
+            <button id="treemapClearFilters" type="button" class="secondary-button">Clear filters</button>
+            <span id="treemapResultCount" class="muted">Showing -- records</span>
+          </div>
+        </div>
+        <p id="treemapDebugCounts" class="section-note integrity-note" hidden></p>
+        <div id="conferenceTreemap" class="conference-treemap" aria-label="Research prestige map">Loading venue map...</div>
+        <div id="treemapTooltip" class="info-tooltip" hidden></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Venue Index</p>
+            <h2>Tracked venues</h2>
+          </div>
+          <span id="resultCount" class="muted"></span>
+        </div>
+        <p class="section-note">Empty table fields are placeholders that can be filled later.</p>
+        <p id="indexIntegrity" class="section-note integrity-note"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Venue name</th>
+                <th>Profile status</th>
+                <th>Type</th>
+                <th>Field</th>
+                <th>h5-index</th>
+                <th>Acceptance rate</th>
+                <th>Tier</th>
+                <th>Overall relevance score</th>
+                <th>Last updated</th>
+              </tr>
+            </thead>
+            <tbody id="venueTableBody"></tbody>
+          </table>
+        </div>
+        <p id="emptyState" class="empty-state" hidden>No venues match the selected filters.</p>
+      </section>
+    </main>
+
+    <script src="app.js?v=20260518-9"></script>
+  </body>
+</html>

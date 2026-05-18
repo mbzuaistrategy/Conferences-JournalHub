@@ -1,0 +1,335 @@
+{
+  "hub_name": "Academic Venue Intelligence Hub",
+  "version": "0.2.0",
+  "last_updated": "2026-05-13",
+  "_comment": "Weekly update process: review source links, refresh factual metrics, mark unchanged fields as verified with date checked, and keep 'Needs verification' for any metric without a current evidence trail.",
+  "data_governance": {
+    "principle": "Do not invent missing data.",
+    "uncertain_field_value": "Needs verification",
+    "weekly_update_comment": "Each weekly deep dive should update factual metrics only from venue, proceedings, indexing, or internal MBZUAI sources. Analyst judgments may be scored, but must include rationale and confidence status."
+  },
+  "scoring_scale": {
+    "1": "Low relevance or weak evidence for strategic use.",
+    "2": "Limited relevance; useful only for narrow monitoring.",
+    "3": "Moderate relevance; retain core facts and revisit periodically.",
+    "4": "High relevance; retain detailed indicators and monitor regularly.",
+    "5": "Very high relevance; retain detailed profile, monitor weekly during active venue cycle, and connect to strategic planning."
+  },
+  "criteria": [
+    {
+      "criterion_name": "Venue prestige",
+      "description": "Assesses the venue's standing in the global research community and its role as a destination for high-impact work.",
+      "what_to_retain": [
+        "Venue tier or internal prestige category",
+        "Flagship status within discipline",
+        "Relevant rankings or recognized reputation signals",
+        "Historical importance and community role"
+      ],
+      "why_it_matters": "Prestige affects faculty incentives, student visibility, institutional benchmarking, partnership signaling, and how venue performance should be interpreted in leadership briefings.",
+      "suggested_evidence_source": [
+        "Google Scholar Metrics",
+        "Conference or journal official website",
+        "Discipline-specific rankings or benchmarking datasets",
+        "Internal MBZUAI research leadership assessment"
+      ],
+      "scoring_guidance_1_to_5": {
+        "1": "Peripheral or low-recognition venue.",
+        "2": "Recognized in a niche but not a major strategic venue.",
+        "3": "Solid reputable venue with moderate strategic value.",
+        "4": "Top-tier or near-top-tier venue in a priority area.",
+        "5": "Flagship global venue central to AI research strategy."
+      }
+    },
+    {
+      "criterion_name": "Citation impact",
+      "description": "Captures how strongly the venue's published work is cited and diffused through the scholarly record.",
+      "what_to_retain": [
+        "Google Scholar h5-index",
+        "Google Scholar h5-median",
+        "Impact factor or CiteScore for journals where applicable",
+        "Citation distribution for MBZUAI-authored papers where available"
+      ],
+      "why_it_matters": "Citation impact helps separate symbolic prestige from measurable scholarly influence and supports benchmarking against peer institutions.",
+      "suggested_evidence_source": [
+        "Google Scholar Metrics",
+        "Scopus or Web of Science where available",
+        "OpenAlex, Semantic Scholar, or Dimensions for paper-level citation checks",
+        "MBZUAI publication database"
+      ],
+      "scoring_guidance_1_to_5": {
+        "1": "Low or unavailable citation signal.",
+        "2": "Some citation signal but below leading field venues.",
+        "3": "Moderate citation impact for the relevant field.",
+        "4": "High citation impact and strong field visibility.",
+        "5": "Exceptional citation impact among the most visible venues in AI or the relevant discipline."
+      }
+    },
+    {
+      "criterion_name": "Selectivity and scale",
+      "description": "Evaluates the venue's competitiveness, submission volume, acceptance volume, acceptance rate, and audience reach.",
+      "what_to_retain": [
+        "Annual submission count",
+        "Accepted paper count",
+        "Acceptance rate",
+        "Registrant or attendee count",
+        "Track definitions and whether rates are main-track-only or all-track"
+      ],
+      "why_it_matters": "Selectivity and scale provide context for how difficult it is to publish at the venue and how much visibility accepted work may receive.",
+      "suggested_evidence_source": [
+        "Official venue statistics",
+        "Program chair reports",
+        "Proceedings metadata",
+        "OpenReview statistics where applicable"
+      ],
+      "scoring_guidance_1_to_5": {
+        "1": "Small or weakly selective venue with limited visibility.",
+        "2": "Moderately selective or small-scale venue.",
+        "3": "Competitive venue with meaningful scale.",
+        "4": "Highly competitive venue with large field visibility.",
+        "5": "Massive, highly selective, globally visible venue where accepted work is strategically significant."
+      }
+    },
+    {
+      "criterion_name": "Paper type / recognition",
+      "description": "Tracks the kinds of outputs recognized by the venue and the recognition categories that matter for strategic reporting.",
+      "what_to_retain": [
+        "Main conference, journal, workshop, dataset, benchmark, demo, or system paper labels",
+        "Oral, spotlight, poster, award, best paper, test-of-time, or invited status",
+        "Track-specific acceptance and recognition patterns",
+        "Whether recognition maps to MBZUAI priority narratives"
+      ],
+      "why_it_matters": "Not all accepted outputs signal the same level of achievement. Recognition type helps leadership distinguish routine publication from field-shaping visibility.",
+      "suggested_evidence_source": [
+        "Official program",
+        "Proceedings metadata",
+        "Award announcements",
+        "OpenReview decision metadata where applicable",
+        "Internal faculty publication records"
+      ],
+      "scoring_guidance_1_to_5": {
+        "1": "Recognition categories are unclear or have low strategic value.",
+        "2": "Some useful paper-type distinctions but limited reporting value.",
+        "3": "Standard categories sufficient for publication tracking.",
+        "4": "Strong recognition taxonomy useful for benchmarking high-quality work.",
+        "5": "Rich, high-signal recognition categories that clearly separate exceptional work from baseline acceptance."
+      }
+    },
+    {
+      "criterion_name": "Research area fit",
+      "description": "Measures alignment between the venue's technical scope and MBZUAI research strengths or growth areas.",
+      "what_to_retain": [
+        "Venue topic areas",
+        "Track names",
+        "Emerging themes",
+        "Mapping to MBZUAI departments, centers, labs, and strategic initiatives"
+      ],
+      "why_it_matters": "Area fit determines whether the venue should be monitored as a core venue, a growth opportunity, or a peripheral signal.",
+      "suggested_evidence_source": [
+        "Call for papers",
+        "Accepted paper topic taxonomy",
+        "Proceedings keywords",
+        "Internal MBZUAI research strategy documents"
+      ],
+      "scoring_guidance_1_to_5": {
+        "1": "Little or no overlap with MBZUAI research priorities.",
+        "2": "Narrow overlap with one secondary area.",
+        "3": "Moderate overlap with at least one priority area.",
+        "4": "Strong overlap with multiple MBZUAI priorities.",
+        "5": "Direct, broad overlap with core MBZUAI priorities and emerging strategic bets."
+      }
+    },
+    {
+      "criterion_name": "Trend signal",
+      "description": "Assesses whether the venue is a useful early indicator of research shifts, new methods, new benchmarks, or changes in community attention.",
+      "what_to_retain": [
+        "Fast-growing topic areas",
+        "New tracks, workshops, competitions, or benchmark themes",
+        "Keyword shifts year over year",
+        "Notable papers that may influence funding, hiring, curriculum, or partnerships"
+      ],
+      "why_it_matters": "Trend signals help MBZUAI anticipate where the field is moving and where institutional capabilities may need to deepen.",
+      "suggested_evidence_source": [
+        "Accepted paper titles and abstracts",
+        "Workshop list",
+        "Tutorials and invited talks",
+        "Proceedings topic modeling",
+        "Program chair summaries"
+      ],
+      "scoring_guidance_1_to_5": {
+        "1": "Limited signal for future directions.",
+        "2": "Some trend visibility in a narrow area.",
+        "3": "Useful annual trend signal for selected fields.",
+        "4": "Strong signal for multiple emerging areas.",
+        "5": "Primary field-level trend barometer for AI strategy."
+      }
+    },
+    {
+      "criterion_name": "Adoption and reproducibility",
+      "description": "Evaluates whether outputs from the venue translate into open code, datasets, benchmarks, systems, policy uptake, or industrial adoption.",
+      "what_to_retain": [
+        "Code availability",
+        "Dataset or benchmark releases",
+        "Artifact evaluation or reproducibility badges where applicable",
+        "Model, software, or benchmark adoption indicators",
+        "Follow-on citations, GitHub stars, downloads, or community reuse where verified"
+      ],
+      "why_it_matters": "Adoption and reproducibility show whether venue outputs are likely to influence the field beyond publication counts.",
+      "suggested_evidence_source": [
+        "Papers with Code",
+        "GitHub repositories",
+        "Hugging Face model or dataset pages",
+        "Official artifact evaluation records",
+        "OpenReview supplementary material",
+        "Benchmark leaderboards"
+      ],
+      "scoring_guidance_1_to_5": {
+        "1": "Little evidence of reusable outputs or adoption.",
+        "2": "Occasional adoption signals but inconsistent evidence.",
+        "3": "Moderate reproducibility or adoption signals for selected outputs.",
+        "4": "Strong culture of open artifacts and measurable reuse.",
+        "5": "Venue consistently produces widely adopted models, datasets, benchmarks, or systems."
+      }
+    },
+    {
+      "criterion_name": "MBZUAI relevance",
+      "description": "Assesses strategic relevance to MBZUAI priorities, institutional positioning, capability development, and leadership reporting.",
+      "what_to_retain": [
+        "Mapped MBZUAI strategic priority areas",
+        "Relevant departments, labs, or centers",
+        "Potential implications for hiring, partnerships, funding, curriculum, and executive briefings",
+        "Narrative relevance for institutional reputation"
+      ],
+      "why_it_matters": "This criterion connects venue intelligence to institutional decision-making rather than treating publication data as an isolated metric.",
+      "suggested_evidence_source": [
+        "MBZUAI strategic priorities",
+        "Research center plans",
+        "Faculty research profiles",
+        "Institutional benchmarking frameworks",
+        "Leadership briefing requirements"
+      ],
+      "scoring_guidance_1_to_5": {
+        "1": "Minimal relevance to MBZUAI strategy.",
+        "2": "Limited relevance to one secondary priority.",
+        "3": "Relevant to at least one priority and worth periodic monitoring.",
+        "4": "Relevant to multiple priorities and worth regular analysis.",
+        "5": "Directly relevant to several core MBZUAI priorities and executive-level strategy."
+      }
+    },
+    {
+      "criterion_name": "MBZUAI participation",
+      "description": "Tracks MBZUAI presence at the venue through papers, workshops, reviewing, organizing, invited talks, awards, sponsorship, and attendance.",
+      "what_to_retain": [
+        "MBZUAI-affiliated accepted papers",
+        "Author roles and collaborating institutions",
+        "Program committee, area chair, reviewer, organizer, tutorial, or invited speaker roles",
+        "Awards or highlighted recognitions",
+        "Attendance, booths, sponsorship, or partnership activity where applicable"
+      ],
+      "why_it_matters": "Participation reveals whether MBZUAI is visible in the venue's intellectual and community infrastructure, not only its publication record.",
+      "suggested_evidence_source": [
+        "Official program and author affiliations",
+        "OpenReview profiles",
+        "MBZUAI publication database",
+        "Faculty CVs and internal reporting",
+        "Venue committee pages"
+      ],
+      "scoring_guidance_1_to_5": {
+        "1": "No verified MBZUAI participation.",
+        "2": "Limited participation in peripheral roles or unverified presence.",
+        "3": "Verified participation through papers or service roles.",
+        "4": "Multiple verified papers or meaningful service or organizing roles.",
+        "5": "Substantial, highly visible MBZUAI presence across papers, recognition, and leadership roles."
+      }
+    },
+    {
+      "criterion_name": "Author & affiliation background",
+      "description": "Captures verified institution, recurring author, co-authorship, and geographic context for understanding who shapes the venue ecosystem.",
+      "what_to_retain": [
+        "Top institutions by paper presence",
+        "Recurring authors and repeat participation patterns",
+        "Co-authorship patterns across institutions and sectors",
+        "Geographic distribution based on verified affiliations"
+      ],
+      "why_it_matters": "Author and affiliation analytics help MBZUAI understand peer networks, collaboration structures, and where strategic relationships may matter most.",
+      "suggested_evidence_source": [
+        "OpenReview",
+        "Proceedings metadata",
+        "DBLP",
+        "Semantic Scholar",
+        "OpenAlex",
+        "MBZUAI internal records where appropriate"
+      ],
+      "scoring_guidance_1_to_5": {
+        "1": "No structured background coverage.",
+        "2": "Partial institution or author coverage with major gaps.",
+        "3": "Useful institution and co-authorship coverage.",
+        "4": "Strong verified coverage across institutions, recurring authors, and collaboration patterns.",
+        "5": "Comprehensive, verified background analytics that support strategy and benchmarking."
+      }
+    },
+    {
+      "criterion_name": "Industry vs academia split",
+      "description": "Measures how venue output is distributed across academic institutions, companies, public-sector actors, and collaborative cross-sector work.",
+      "what_to_retain": [
+        "Academia-only, industry-only, and collaboration counts",
+        "Government/public-sector and nonprofit participation",
+        "Leading companies or labs and their thematic focus",
+        "Verified sector classification rules and unknown cases"
+      ],
+      "why_it_matters": "Sector composition shows whether the venue is being shaped mainly by academic research, industrial labs, or collaboration ecosystems, which informs MBZUAI partnership and benchmarking strategy.",
+      "suggested_evidence_source": [
+        "OpenReview affiliation data",
+        "Proceedings metadata",
+        "Semantic Scholar",
+        "OpenAlex",
+        "Verified institutional websites where needed"
+      ],
+      "scoring_guidance_1_to_5": {
+        "1": "No meaningful sector visibility.",
+        "2": "Rough split with limited validation.",
+        "3": "Moderate split coverage suitable for periodic monitoring.",
+        "4": "Strong verified sector and collaboration coverage.",
+        "5": "Comprehensive and decision-useful sector analytics with verified classifications."
+      }
+    },
+    {
+      "criterion_name": "Monitoring value",
+      "description": "Determines how frequently the venue should be reviewed and what signals should be watched between annual cycles.",
+      "what_to_retain": [
+        "Monitoring cadence",
+        "Submission and notification calendar",
+        "Program release dates",
+        "Workshop, competition, and tutorial announcements",
+        "Signals requiring leadership escalation"
+      ],
+      "why_it_matters": "Monitoring value turns static venue profiles into an operating rhythm for strategy, benchmarking, and opportunity detection.",
+      "suggested_evidence_source": [
+        "Venue calendar",
+        "Call for papers",
+        "Official announcements",
+        "Proceedings release",
+        "Internal planning calendar"
+      ],
+      "scoring_guidance_1_to_5": {
+        "1": "Low need for active monitoring.",
+        "2": "Annual check is sufficient.",
+        "3": "Periodic monitoring during submission and notification windows.",
+        "4": "Monthly or milestone-based monitoring during the active cycle.",
+        "5": "Weekly monitoring during active cycle because the venue strongly informs MBZUAI strategy."
+      }
+    }
+  ],
+  "overall_venue_relevance_scoring_model": {
+    "_comment": "Scores are 1 to 5. Final overall score should remain 'Needs verification' if any weighted input lacks verified evidence or a documented analyst rationale.",
+    "formula": "overall_score = (prestige * 0.20) + (citation_impact * 0.15) + (selectivity_and_scale * 0.15) + (research_area_fit * 0.15) + (mbzuai_relevance * 0.20) + (adoption_and_monitoring_value * 0.15)",
+    "weights": {
+      "prestige": 0.2,
+      "citation_impact": 0.15,
+      "selectivity_and_scale": 0.15,
+      "research_area_fit": 0.15,
+      "mbzuai_relevance": 0.2,
+      "adoption_and_monitoring_value": 0.15
+    },
+    "combined_weight_note": "The adoption_and_monitoring_value input combines the Adoption and reproducibility criterion with the Monitoring value criterion for the first MVP scoring model. Future versions may split these into separate weights."
+  }
+}

@@ -1,0 +1,514 @@
+{
+  "full_name": {
+    "source_name": "NeurIPS Official Website",
+    "source_url": "https://neurips.cc",
+    "collection_method": "Manual",
+    "update_frequency": "Only if changes",
+    "instructions": "Visit NeurIPS website and check the official conference name.",
+    "last_updated": "2026-05-14"
+  },
+  "founded_year": {
+    "source_name": "Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Conference_on_Neural_Information_Processing_Systems",
+    "collection_method": "Manual",
+    "update_frequency": "Stable",
+    "instructions": "Check Wikipedia for the founding year entry.",
+    "last_updated": "2026-05-14"
+  },
+  "organizing_body": {
+    "source_name": "NeurIPS Official Website",
+    "source_url": "https://neurips.cc/About",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Check the About page for the organizing body name.",
+    "last_updated": "2026-05-14"
+  },
+  "core_ranking": {
+    "source_name": "CORE Rankings Portal",
+    "source_url": "https://portal.core.edu.au/conf-ranks",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Search for NeurIPS in the CORE database and extract the ranking.",
+    "last_updated": "2026-05-14"
+  },
+  "primary_field": {
+    "source_name": "NeurIPS Official Website",
+    "source_url": "https://neurips.cc",
+    "collection_method": "Manual",
+    "update_frequency": "Every 2-3 years",
+    "instructions": "Check the conference scope description.",
+    "last_updated": "2026-05-14"
+  },
+  "total_submissions": {
+    "source_name": "GitHub: lixin4ever",
+    "source_url": "https://github.com/lixin4ever/Conference-Acceptance-Rate",
+    "collection_method": "Web Scraping",
+    "update_frequency": "Annually",
+    "instructions": "Find the NeurIPS row for the current year and extract the submissions count.",
+    "last_updated": "2026-05-14"
+  },
+  "total_acceptances": {
+    "source_name": "GitHub: lixin4ever",
+    "source_url": "https://github.com/lixin4ever/Conference-Acceptance-Rate",
+    "collection_method": "Web Scraping",
+    "update_frequency": "Annually",
+    "instructions": "Find the NeurIPS row for the current year and extract the acceptances count.",
+    "last_updated": "2026-05-14"
+  },
+  "acceptance_rate": {
+    "source_name": "Calculated",
+    "source_url": "(Acceptances / Submissions × 100)",
+    "collection_method": "Calculated",
+    "update_frequency": "Automatically",
+    "instructions": "Calculate as total_acceptances divided by total_submissions times 100.",
+    "last_updated": "2026-05-14"
+  },
+  "oral_papers": {
+    "source_name": "OpenReview.net",
+    "source_url": "https://openreview.net/group?id=NeurIPS.cc/2025/Conference",
+    "collection_method": "Web Scraping",
+    "update_frequency": "Annually",
+    "instructions": "Filter accepted papers by presentation type Oral and count them.",
+    "last_updated": "2026-05-14"
+  },
+  "spotlight_papers": {
+    "source_name": "OpenReview.net",
+    "source_url": "https://openreview.net/group?id=NeurIPS.cc/2025/Conference",
+    "collection_method": "Web Scraping",
+    "update_frequency": "Annually",
+    "instructions": "Filter accepted papers by presentation type Spotlight and count them.",
+    "last_updated": "2026-05-14"
+  },
+  "poster_papers": {
+    "source_name": "OpenReview.net",
+    "source_url": "https://openreview.net/group?id=NeurIPS.cc/2025/Conference",
+    "collection_method": "Web Scraping",
+    "update_frequency": "Annually",
+    "instructions": "Filter accepted papers by presentation type Poster and count them.",
+    "last_updated": "2026-05-14"
+  },
+  "h5_index": {
+    "source_name": "Google Scholar Metrics",
+    "source_url": "https://scholar.google.com/citations?view_op=top_venues&hl=en&vq=eng",
+    "collection_method": "Web Scraping",
+    "update_frequency": "Annually",
+    "instructions": "Check Google Scholar Metrics in Engineering & Computer Science and search for NeurIPS.",
+    "last_updated": "2026-05-14"
+  },
+  "journal_impact_factor": {
+    "source_name": "Clarivate Journal Citation Reports guidance",
+    "source_url": "https://clarivate.com/products/scientific-and-academic-research/research-analytics-evaluation-and-management-solutions/journal-citation-reports/",
+    "collection_method": "Manual",
+    "update_frequency": "Stable",
+    "instructions": "Use this only to confirm that Journal Impact Factor applies to journals; for conferences like NeurIPS, display Not applicable and rely on h5-index and h5-median instead.",
+    "last_updated": "2026-05-14"
+  },
+  "google_scholar_rank": {
+    "source_name": "Twitter: @thegautamkamath",
+    "source_url": "https://x.com/thegautamkamath/status/1811015703752773776",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Check Gautam Kamath's annual Google Scholar ranking summary.",
+    "last_updated": "2026-05-14"
+  },
+  "all_time_h_index": {
+    "source_name": "Research.com",
+    "source_url": "https://research.com/conference-rankings/computer-science",
+    "collection_method": "Web Scraping",
+    "update_frequency": "Annually",
+    "instructions": "Search NeurIPS on Research.com and extract the h-index.",
+    "last_updated": "2026-05-14"
+  },
+  "citation_range_5yr": {
+    "source_name": "Semantic Scholar",
+    "source_url": "https://www.semanticscholar.org",
+    "collection_method": "Manual Sampling",
+    "update_frequency": "Every 2-3 years",
+    "instructions": "Sample NeurIPS papers from five years ago and estimate a citation range.",
+    "last_updated": "2026-05-14"
+  },
+  "departmental_relevance": {
+    "source_name": "Internal Assessment",
+    "source_url": "Manual review by department heads",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Department heads review conference scope and rate relevance and priority.",
+    "last_updated": "2026-05-14"
+  },
+  "topic_percentages": {
+    "source_name": "OpenReview.net",
+    "source_url": "https://openreview.net/group?id=NeurIPS.cc/2025/Conference",
+    "collection_method": "Web Scraping + NLP",
+    "update_frequency": "Annually",
+    "instructions": "Download accepted titles and abstracts, run TF-IDF topic extraction, and calculate topic percentages.",
+    "last_updated": "2026-05-14"
+  },
+  "review_model": {
+    "source_name": "NeurIPS Call for Papers",
+    "source_url": "https://neurips.cc/Conferences/2026/CallForPapers",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Check the CFP and extract the review model description.",
+    "last_updated": "2026-05-14"
+  },
+  "reviews_per_paper": {
+    "source_name": "NeurIPS Reviewer Guidelines",
+    "source_url": "https://neurips.cc/Conferences/2026/ReviewerGuidelines",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Check reviewer guidance for the target number of reviews per paper.",
+    "last_updated": "2026-05-14"
+  },
+  "rebuttal_allowed": {
+    "source_name": "NeurIPS Call for Papers",
+    "source_url": "https://neurips.cc/Conferences/2026/CallForPapers",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Confirm in the CFP whether author rebuttal is allowed.",
+    "last_updated": "2026-05-14"
+  },
+  "open_review_status": {
+    "source_name": "NeurIPS Announcements",
+    "source_url": "https://neurips.cc",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Check whether NeurIPS is using OpenReview for the current cycle.",
+    "last_updated": "2026-05-14"
+  },
+  "area_chairs_count": {
+    "source_name": "NeurIPS Organization Page",
+    "source_url": "https://neurips.cc/Conferences/2025/ProgramCommittee",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Visit the Program Committee page and count area chairs.",
+    "last_updated": "2026-05-14"
+  },
+  "ai_assisted_reviews": {
+    "source_name": "arXiv: AI Review Lottery",
+    "source_url": "https://arxiv.org/pdf/2405.02150",
+    "collection_method": "Manual",
+    "update_frequency": "When studies published",
+    "instructions": "Monitor new peer review studies and extract relevant findings.",
+    "last_updated": "2026-05-14"
+  },
+  "reviewer_lottery_effect": {
+    "source_name": "arXiv: Fantastic AI Papers",
+    "source_url": "https://arxiv.org/pdf/2510.02143",
+    "collection_method": "Manual",
+    "update_frequency": "When studies published",
+    "instructions": "Check new reviewer variance studies and extract reported statistics.",
+    "last_updated": "2026-05-14"
+  },
+  "papers_submitted": {
+    "source_name": "Internal Tracking",
+    "source_url": "Faculty/student self-reporting",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Count submissions from the internal faculty/student reporting system.",
+    "last_updated": "2026-05-14"
+  },
+  "papers_accepted": {
+    "source_name": "OpenReview.net + Internal",
+    "source_url": "Search your university on OpenReview",
+    "collection_method": "Web Scraping + Manual",
+    "update_frequency": "Annually",
+    "instructions": "Search accepted papers by university affiliation and verify internally.",
+    "last_updated": "2026-05-14"
+  },
+  "faculty_authors": {
+    "source_name": "OpenReview.net + Internal",
+    "source_url": "Manual count from accepted papers",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Count unique faculty authors from accepted papers and verify internally.",
+    "last_updated": "2026-05-14"
+  },
+  "student_first_authors": {
+    "source_name": "OpenReview.net + Internal",
+    "source_url": "Manual count from accepted papers",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Count accepted papers with your students as first authors.",
+    "last_updated": "2026-05-14"
+  },
+  "area_chairs_your_univ": {
+    "source_name": "NeurIPS Organization Page",
+    "source_url": "https://neurips.cc/Conferences/2025/ProgramCommittee",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Count area chairs from your university on the Program Committee page.",
+    "last_updated": "2026-05-14"
+  },
+  "best_paper_awards": {
+    "source_name": "NeurIPS Announcements",
+    "source_url": "https://neurips.cc",
+    "collection_method": "Manual",
+    "update_frequency": "During conference",
+    "instructions": "Check conference announcements and note any awards won by your university.",
+    "last_updated": "2026-05-14"
+  },
+  "top_institutions_ranking": {
+    "source_name": "Public institution reports + OpenReview accepted papers",
+    "source_url": "https://openreview.net/group?id=NeurIPS.cc/2025/Conference",
+    "collection_method": "Manual + Web Scraping",
+    "update_frequency": "Annually",
+    "instructions": "Use official university or lab NeurIPS roundup pages for quick public counts, then reconcile to OpenReview affiliation normalization when a full ranking is needed.",
+    "last_updated": "2026-05-14"
+  },
+  "institution_paper_counts": {
+    "source_name": "Public institution reports + OpenReview accepted papers",
+    "source_url": "https://openreview.net/group?id=NeurIPS.cc/2025/Conference",
+    "collection_method": "Manual + Web Scraping",
+    "update_frequency": "Annually",
+    "instructions": "Prefer normalized accepted-paper affiliation counts from OpenReview; if unavailable, use clearly labeled public institution counts as a comparison sample.",
+    "last_updated": "2026-05-14"
+  },
+  "institution_rankings": {
+    "source_name": "Hugging Face NeurIPS 2025 accepted-papers dataset + public institution reports",
+    "source_url": "https://huggingface.co/datasets/huyxdang/neurips-2025-papers",
+    "collection_method": "Manual + Web Scraping",
+    "update_frequency": "Annually",
+    "instructions": "Use the public accepted-papers dataset for global author-scale statistics, then enrich institutions from official university or lab pages until full affiliation normalization is available.",
+    "last_updated": "2026-05-14"
+  },
+  "institution_normalization": {
+    "source_name": "Manual + Wikipedia",
+    "source_url": "Manual cleanup",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Normalize institution naming variants into a single standard label.",
+    "last_updated": "2026-05-14"
+  },
+  "institution_type": {
+    "source_name": "Public institution reports + manual sector labeling",
+    "source_url": "https://openreview.net/group?id=NeurIPS.cc/2025/Conference",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Classify each publicly reported institution as academia, industry, or research institute. Treat the result as a comparison sample unless all accepted-paper affiliations have been normalized.",
+    "last_updated": "2026-05-14"
+  },
+  "company_paper_counts": {
+    "source_name": "OpenReview.net",
+    "source_url": "https://openreview.net/group?id=NeurIPS.cc/2025/Conference",
+    "collection_method": "Web Scraping",
+    "update_frequency": "Annually",
+    "instructions": "Filter accepted papers for industry affiliations and count papers per company.",
+    "last_updated": "2026-05-14"
+  },
+  "country_mapping": {
+    "source_name": "Wikipedia + University Websites",
+    "source_url": "Manual lookup or database",
+    "collection_method": "Manual + Database",
+    "update_frequency": "Annually",
+    "instructions": "Map each institution to a country using a lookup table or manual review.",
+    "last_updated": "2026-05-14"
+  },
+  "regional_aggregation": {
+    "source_name": "Calculated from public institution sample + manual country mapping",
+    "source_url": "Group by region",
+    "collection_method": "Calculated",
+    "update_frequency": "Annually",
+    "instructions": "Map the currently sourced institutions to countries and regions for a public sample; use full OpenReview or proceedings affiliation normalization for final regional totals.",
+    "last_updated": "2026-05-14"
+  },
+  "career_stage": {
+    "source_name": "Manual Sampling + LinkedIn",
+    "source_url": "Sample 200-300 papers",
+    "collection_method": "Manual Sampling",
+    "update_frequency": "Every 2-3 years",
+    "instructions": "Sample authors and classify career stage using public profiles.",
+    "last_updated": "2026-05-14"
+  },
+  "prior_papers_count": {
+    "source_name": "OpenReview.net",
+    "source_url": "https://openreview.net",
+    "collection_method": "Web Scraping",
+    "update_frequency": "Annually",
+    "instructions": "Search prior OpenReview history to count previous NeurIPS papers for each author.",
+    "last_updated": "2026-05-14"
+  },
+  "prolific_authors": {
+    "source_name": "OpenReview.net",
+    "source_url": "https://openreview.net/group?id=NeurIPS.cc/2025/Conference",
+    "collection_method": "Web Scraping",
+    "update_frequency": "Annually",
+    "instructions": "Count papers per author across years and identify the most prolific authors.",
+    "last_updated": "2026-05-14"
+  },
+  "phd_institution": {
+    "source_name": "Google Scholar Profiles",
+    "source_url": "Manual lookup for sample",
+    "collection_method": "Manual Sampling",
+    "update_frequency": "Every 2-3 years",
+    "instructions": "Sample authors and extract PhD institution from public profiles.",
+    "last_updated": "2026-05-14"
+  },
+  "submission_deadline_alert": {
+    "source_name": "Manual Calendar Setup",
+    "source_url": "Google Calendar reminders",
+    "collection_method": "Manual",
+    "update_frequency": "Set once",
+    "instructions": "Create reminders 6 months, 3 months, 1 month, and 1 week before the deadline.",
+    "last_updated": "2026-05-14"
+  },
+  "openreview_rss": {
+    "source_name": "RSS Feed",
+    "source_url": "https://openreview.net/group?id=NeurIPS.cc/2025/Conference/feed",
+    "collection_method": "RSS Setup",
+    "update_frequency": "Set once",
+    "instructions": "Add the OpenReview feed to an RSS reader for conference updates.",
+    "last_updated": "2026-05-14"
+  },
+  "google_scholar_alerts": {
+    "source_name": "Google Scholar Alert System",
+    "source_url": "https://scholar.google.com/scholar_alerts",
+    "collection_method": "Manual Setup",
+    "update_frequency": "Set once",
+    "instructions": "Create a Google Scholar alert for NeurIPS and selected keywords.",
+    "last_updated": "2026-05-14"
+  },
+  "policy_changes_twitter": {
+    "source_name": "Twitter: @NeurIPSConf",
+    "source_url": "https://twitter.com/NeurIPSConf",
+    "collection_method": "Manual Setup",
+    "update_frequency": "Set once",
+    "instructions": "Follow @NeurIPSConf for real-time policy and conference announcements.",
+    "last_updated": "2026-05-14"
+  },
+  "neurips_blog": {
+    "source_name": "NeurIPS Official Website",
+    "source_url": "https://neurips.cc",
+    "collection_method": "Manual Check",
+    "update_frequency": "Monthly",
+    "instructions": "Check the official website and blog for announcements and policy changes.",
+    "last_updated": "2026-05-14"
+  },
+  "global_author_dataset_neurips_2025": {
+    "source_name": "Hugging Face: NeurIPS 2025 accepted-papers dataset",
+    "source_url": "https://huggingface.co/datasets/huyxdang/neurips-2025-papers",
+    "collection_method": "Dataset review",
+    "update_frequency": "Per conference cycle",
+    "instructions": "Use the public accepted-papers dataset to anchor total paper and unique-author counts before doing institution or geography enrichment.",
+    "last_updated": "2026-05-14"
+  },
+  "benchmark_cmu_neurips_2025": {
+    "source_name": "CMU Machine Learning Blog",
+    "source_url": "https://blog.ml.cmu.edu/2025/12/02/cmu-at-neurips-2025/",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Use CMU's official NeurIPS roundup page to capture its publicly reported paper count and collaborator context.",
+    "last_updated": "2026-05-14"
+  },
+  "benchmark_upenn_asset_neurips_2025": {
+    "source_name": "ASSET Center at the University of Pennsylvania",
+    "source_url": "https://asset.seas.upenn.edu/neurips-2025/",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Use the ASSET accepted-papers roundup for a publicly reported center-level benchmark count and theme mix.",
+    "last_updated": "2026-05-14"
+  },
+  "benchmark_ubc_neurips_2025": {
+    "source_name": "UBC Computer Science",
+    "source_url": "https://www.cs.ubc.ca/news/2025/ubc-computer-science-neurips-2025",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Use the official UBC Computer Science roundup to capture main-conference counts and research themes.",
+    "last_updated": "2026-05-14"
+  },
+  "benchmark_nanjing_neurips_2025": {
+    "source_name": "Nanjing University Large Model Innovation Center",
+    "source_url": "https://lamda.nju.edu.cn/chengqiang.ren/NEURIPS2025.html",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Use the center's official post for accepted-paper counts and topical coverage from Nanjing University.",
+    "last_updated": "2026-05-14"
+  },
+  "benchmark_tum_neurips_2025": {
+    "source_name": "Technical University of Munich lab news",
+    "source_url": "https://www.cs.cit.tum.de/camp/news/article/20-papers-accepted-to-miccai-2025-1/",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Use the official lab news item as a Europe-based accepted-paper datapoint until a full university-wide normalization is available.",
+    "last_updated": "2026-05-14"
+  },
+  "benchmark_mannheim_neurips_2025": {
+    "source_name": "University of Mannheim news",
+    "source_url": "https://www.uni-mannheim.de/en/news/1-oral-at-neurips-2025/",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Use the university's official announcement to record the oral-paper acceptance datapoint.",
+    "last_updated": "2026-05-14"
+  },
+  "benchmark_microsoft_research_neurips_2025": {
+    "source_name": "Microsoft Research NeurIPS 2025 event page",
+    "source_url": "https://www.microsoft.com/en-us/research/event/neural-information-processing-systems-neurips-2025/",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Use the official Microsoft Research page to track large industry presence and accepted-paper volume at NeurIPS.",
+    "last_updated": "2026-05-14"
+  },
+  "benchmark_ntt_neurips_2025": {
+    "source_name": "NTT Group news release",
+    "source_url": "https://group.ntt/en/newsrelease/2025/10/28/251028a.html",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Use the official NTT release to capture accepted-paper counts from an industry research organization in Asia.",
+    "last_updated": "2026-05-14"
+  },
+  "benchmark_riken_aip_neurips_2025": {
+    "source_name": "RIKEN AIP NeurIPS 2025 page",
+    "source_url": "https://aip.riken.jp/labs/generic_tech/imperfect_inf_learn/team_blog/neurips_2025/",
+    "collection_method": "Manual",
+    "update_frequency": "Annually",
+    "instructions": "Use the official RIKEN AIP page to record public research-institute presence and accepted-paper volume.",
+    "last_updated": "2026-05-14"
+  },
+  "openreview_supported_venues": {
+    "source_name": "OpenReview venue group API",
+    "source_url": "https://api2.openreview.net/groups?id=NeurIPS.cc/2025/Conference",
+    "collection_method": "API",
+    "update_frequency": "Per conference cycle",
+    "instructions": "Sync the venue group first to capture the submission invitation IDs and the accepted, withdrawn, desk-rejected, and rejected venue IDs.",
+    "last_updated": "2026-05-14"
+  },
+  "openreview_public_accepted_papers": {
+    "source_name": "OpenReview notes API",
+    "source_url": "https://api2.openreview.net/notes?content.venueid=NeurIPS.cc/2025/Conference",
+    "collection_method": "API",
+    "update_frequency": "During notification period and post-acceptance",
+    "instructions": "Fetch public accepted notes by content.venueid, paginate through all results, and store normalized paper metadata for evidence collection.",
+    "last_updated": "2026-05-14"
+  },
+  "openreview_public_authors": {
+    "source_name": "OpenReview notes API",
+    "source_url": "https://api2.openreview.net/notes?content.venueid=NeurIPS.cc/2025/Conference",
+    "collection_method": "API",
+    "update_frequency": "During notification period and post-acceptance",
+    "instructions": "Aggregate authors from accepted public notes to compute unique-author counts, author-slot counts, and evidence samples. Use other sources for affiliation enrichment.",
+    "last_updated": "2026-05-14"
+  },
+  "openreview_public_decisions": {
+    "source_name": "OpenReview accepted-note venue labels",
+    "source_url": "https://openreview.net/group?id=NeurIPS.cc/2025/Conference",
+    "collection_method": "API + Manual review",
+    "update_frequency": "During decision release",
+    "instructions": "Use venue labels on accepted public notes for oral, spotlight, and poster evidence. For full decision notes, extend the sync to forum replies when publicly available.",
+    "last_updated": "2026-05-14"
+  },
+  "openreview_active_venues": {
+    "source_name": "OpenReview active_venues group",
+    "source_url": "https://openreview.net/group?id=active_venues",
+    "collection_method": "API",
+    "update_frequency": "Weekly or before adding new OpenReview-backed venues",
+    "instructions": "Run python/openreview_discover.py to refresh the full public active-venue roster, then use the OpenReview Monitor page to identify journals and conferences worth syncing into the hub.",
+    "last_updated": "2026-05-14"
+  },
+  "openreview_sitewide_discovery": {
+    "source_name": "OpenReview active_venues API endpoint",
+    "source_url": "https://api2.openreview.net/groups?id=active_venues",
+    "collection_method": "API",
+    "update_frequency": "Weekly",
+    "instructions": "Refresh the active venue index, review discovered venue IDs, and then run python/openreview_sync.py with either a registered venue key or a direct --openreview-venue-id value for deeper evidence collection.",
+    "last_updated": "2026-05-14"
+  }
+}

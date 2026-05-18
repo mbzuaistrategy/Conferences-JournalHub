@@ -1,0 +1,17 @@
+{
+  "last_updated_utc": "2026-05-14T12:41:53Z",
+  "venues": [
+    {
+      "key": "neurips_2025",
+      "hub_venue_id": "neurips",
+      "display_name": "NeurIPS 2025",
+      "venue_kind": "Conference",
+      "openreview_venue_id": "NeurIPS.cc/2025/Conference",
+      "status": "Active",
+      "output_summary": "data/openreview_neurips_2025_summary.json",
+      "last_synced_utc": "2026-05-14T12:41:53Z",
+      "accepted_paper_count_public": 5286,
+      "supports_public_accepted_notes": true
+    }
+  ]
+}

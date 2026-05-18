@@ -1,0 +1,69 @@
+{
+  "_comment": "Conference-only publication source mapping. Use OpenReview only for conference venues that are confirmed or provisionally configured here. Keep uncertain invitation IDs as 'Needs verification' until they are confirmed.",
+  "sources": [
+    {
+      "venue": "NeurIPS",
+      "venue_id": "neurips",
+      "venue_type": "Conference",
+      "year": 2025,
+      "primary_publication_source": "OpenReview",
+      "openreview_supported": true,
+      "openreview_group_id": "NeurIPS.cc/2025",
+      "openreview_note_venueid": "NeurIPS.cc/2025/Conference",
+      "openreview_submission_invitation": "Needs verification",
+      "openreview_decision_invitation": "Needs verification",
+      "publication_data_status": "Fetch failed",
+      "last_publication_fetch_date": "2026-05-18T07:25:01Z",
+      "verification_status": "Needs verification",
+      "notes": "Confirmed conference workflow uses OpenReview. Invitation IDs remain configurable until verified."
+    },
+    {
+      "venue": "ICLR",
+      "venue_id": "iclr",
+      "venue_type": "Conference",
+      "year": 2025,
+      "primary_publication_source": "OpenReview",
+      "openreview_supported": true,
+      "openreview_group_id": "ICLR.cc/2025/Conference",
+      "openreview_note_venueid": "ICLR.cc/2025/Conference",
+      "openreview_submission_invitation": "Needs verification",
+      "openreview_decision_invitation": "Needs verification",
+      "publication_data_status": "Needs verification",
+      "last_publication_fetch_date": "",
+      "verification_status": "Needs verification",
+      "notes": "OpenReview-supported conference. Confirm exact invitation IDs before treating decision metadata as final."
+    },
+    {
+      "venue": "ICML",
+      "venue_id": "icml",
+      "venue_type": "Conference",
+      "year": 2025,
+      "primary_publication_source": "OpenReview",
+      "openreview_supported": true,
+      "openreview_group_id": "ICML.cc/2025/Conference",
+      "openreview_note_venueid": "ICML.cc/2025/Conference",
+      "openreview_submission_invitation": "Needs verification",
+      "openreview_decision_invitation": "Needs verification",
+      "publication_data_status": "Needs verification",
+      "last_publication_fetch_date": "",
+      "verification_status": "Needs verification",
+      "notes": "Provisionally configured as OpenReview-supported. Keep identifiers configurable until verified."
+    },
+    {
+      "venue": "AAAI",
+      "venue_id": "aaai",
+      "venue_type": "Conference",
+      "year": 2025,
+      "primary_publication_source": "Needs verification",
+      "openreview_supported": false,
+      "openreview_group_id": "Needs verification",
+      "openreview_note_venueid": "Needs verification",
+      "openreview_submission_invitation": "Needs verification",
+      "openreview_decision_invitation": "Needs verification",
+      "publication_data_status": "Needs alternate source",
+      "last_publication_fetch_date": "",
+      "verification_status": "Needs verification",
+      "notes": "OpenReview support not yet confirmed for this conference cycle."
+    }
+  ]
+}

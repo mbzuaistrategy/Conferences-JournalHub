@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Venue Profile | Academic Venue Intelligence Hub</title>
+    <link rel="stylesheet" href="styles.css?v=20260514-5">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Venue Profile</p>
+        <h1 id="profileTitle">Loading venue</h1>
+      </div>
+      <div class="topbar-links">
+        <a class="text-link" href="data-sources.html">Data Sources</a>
+        <a class="text-link" href="index.html">Back to dashboard</a>
+      </div>
+    </header>
+
+    <main id="profileRoot">
+      <section class="profile-hero">
+        <div>
+          <p class="eyebrow" id="profileMeta">Academic venue</p>
+          <h2 id="profileFullName">Loading</h2>
+          <p id="profileSummary" class="lede"></p>
+        </div>
+        <div class="status-box">
+          <span>Profile status</span>
+          <strong id="profileStatus">--</strong>
+          <small id="profileReviewed">--</small>
+        </div>
+      </section>
+
+      <section class="conference-callout">
+        <div>
+          <p class="eyebrow" id="nextConferenceLabel">Next conference</p>
+          <h3 id="nextConferenceDates">Loading</h3>
+          <p id="nextConferenceLocation" class="callout-text"></p>
+        </div>
+        <div class="callout-status">
+          <span id="nextConferenceStatus">--</span>
+          <small id="nextConferenceSource">--</small>
+        </div>
+      </section>
+
+      <section class="metrics-grid" id="keyMetrics" aria-label="Key metrics"></section>
+
+      <section class="panel" id="openreviewSnapshot">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Live Source</p>
+            <h2>OpenReview Monitoring Snapshot</h2>
+          </div>
+        </div>
+        <p id="openreviewSnapshotNote" class="section-note"></p>
+        <div class="mini-metrics" id="openreviewSnapshotMetrics"></div>
+        <div class="table-wrap compact-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Signal</th>
+                <th>Current value</th>
+              </tr>
+            </thead>
+            <tbody id="openreviewSnapshotBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel section-index">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Quick Navigation</p>
+            <h2>Jump to Section</h2>
+          </div>
+        </div>
+        <div class="section-links">
+          <a href="#section-basic"><span class="section-link-number">1</span><span class="section-link-label">Basic Venue Information</span></a>
+          <a href="#section-submission"><span class="section-link-number">2</span><span class="section-link-label">Submission &amp; Acceptance Statistics</span></a>
+          <a href="#section-prestige"><span class="section-link-number">3</span><span class="section-link-label">Prestige &amp; Impact Metrics</span></a>
+          <a href="#section-department"><span class="section-link-number">4</span><span class="section-link-label">Research Focus Areas / MBZUAI Research Fit</span></a>
+          <a href="#section-trending"><span class="section-link-number">5</span><span class="section-link-label">Trending Topics</span></a>
+          <a href="#section-review"><span class="section-link-number">6</span><span class="section-link-label">Review Process &amp; Quality</span></a>
+          <a href="#section-mbzuai"><span class="section-link-number">7</span><span class="section-link-label">MBZUAI / University Performance</span></a>
+          <a href="#section-benchmarking"><span class="section-link-number">8</span><span class="section-link-label">Competitive Benchmarking</span></a>
+          <a href="#section-author"><span class="section-link-number">9</span><span class="section-link-label">Author Background Analysis</span></a>
+          <a href="#section-schedule"><span class="section-link-number">10</span><span class="section-link-label">Update Schedule Summary</span></a>
+          <a href="#section-sources"><span class="section-link-number">11</span><span class="section-link-label">Quick Reference Sources</span></a>
+        </div>
+      </section>
+
+      <section class="panel" id="section-basic">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">1</p>
+            <h2>Basic Venue Information</h2>
+          </div>
+        </div>
+        <p id="noteBasic" class="section-note"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody id="basicInfoBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="section-submission">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">2</p>
+            <h2>Submission &amp; Acceptance Statistics</h2>
+          </div>
+        </div>
+        <p id="noteSubmission" class="section-note"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Total submissions</th>
+                <th>Total acceptances</th>
+                <th>Acceptance rate</th>
+                <th>Oral papers</th>
+                <th>Spotlight papers</th>
+                <th>Poster papers</th>
+                <th>Visual</th>
+              </tr>
+            </thead>
+            <tbody id="submissionStatsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="section-prestige">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">3</p>
+            <h2>Prestige &amp; Impact Metrics</h2>
+          </div>
+        </div>
+        <p id="notePrestige" class="section-note"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Value</th>
+                <th>Criterion covered</th>
+              </tr>
+            </thead>
+            <tbody id="prestigeBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="section-department">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">4</p>
+            <h2>Research Focus Areas / MBZUAI Research Fit <button type="button" class="info-icon" data-info-field="departmental_relevance" aria-label="View data source information">ℹ️</button></h2>
+          </div>
+        </div>
+        <p id="noteDepartment" class="section-note"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Research focus area</th>
+                <th>Criterion covered</th>
+                <th>Strategic rationale</th>
+              </tr>
+            </thead>
+            <tbody id="departmentBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="section-trending">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">5</p>
+            <h2>Trending Topics <button type="button" class="info-icon" data-info-field="topic_percentages" aria-label="View data source information">ℹ️</button></h2>
+          </div>
+        </div>
+        <p id="noteTrending" class="section-note"></p>
+        <div id="trendingHighlights" class="highlights-box"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Topic</th>
+                <th>Share of papers</th>
+                <th>Representative papers</th>
+                <th>Strategic signal</th>
+                <th>Methodology note</th>
+              </tr>
+            </thead>
+            <tbody id="trendingBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="section-review">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">6</p>
+            <h2>Review Process &amp; Quality</h2>
+          </div>
+        </div>
+        <p id="noteReview" class="section-note"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Current status</th>
+                <th>Relevance to assessment</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="reviewBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="section-mbzuai">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">7</p>
+            <h2>MBZUAI / University Performance</h2>
+          </div>
+        </div>
+        <p id="noteMbzuai" class="section-note"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Papers submitted</th>
+                <th>Papers accepted</th>
+                <th>Faculty authors</th>
+                <th>Student first authors</th>
+                <th>Area chairs</th>
+                <th>Best paper awards</th>
+                <th>Criterion covered</th>
+              </tr>
+            </thead>
+            <tbody id="mbzuaiBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="section-benchmarking">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">8</p>
+            <h2>Competitive Benchmarking <button type="button" class="info-icon" data-info-field="top_institutions_ranking" aria-label="View data source information">ℹ️</button></h2>
+          </div>
+        </div>
+        <p id="noteBenchmarking" class="section-note"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Institution or lab</th>
+                <th>Paper count</th>
+                <th>Sector</th>
+                <th>Comparison note</th>
+                <th>Criterion covered</th>
+              </tr>
+            </thead>
+            <tbody id="benchmarkingBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="section-author">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">9</p>
+            <h2>Author Background Analysis <button type="button" class="info-icon" data-info-field="institution_rankings" aria-label="View data source information">ℹ️</button></h2>
+          </div>
+        </div>
+        <p id="noteAuthor" class="section-note"></p>
+        <article class="subpanel horizontal-subpanel">
+          <h3>9A. Author Background <button type="button" class="info-icon" data-info-field="institution_rankings" aria-label="View data source information">ℹ️</button></h3>
+          <div class="table-wrap compact-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Author</th>
+                  <th>Background</th>
+                  <th>University / Teaching Affiliation</th>
+                  <th>Expertise</th>
+                  <th>Accepted Papers</th>
+                </tr>
+              </thead>
+              <tbody id="authorProfilesBody"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="subpanel horizontal-subpanel">
+          <h3>9B. Industry vs Academia Split <button type="button" class="info-icon" data-info-field="institution_type" aria-label="View data source information">ℹ️</button></h3>
+          <div class="table-wrap compact-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Details</th>
+                  <th>Sensitivity</th>
+                </tr>
+              </thead>
+              <tbody id="sectorSplitBody"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="subpanel horizontal-subpanel">
+          <h3>9C. Geographic Distribution <button type="button" class="info-icon" data-info-field="regional_aggregation" aria-label="View data source information">ℹ️</button></h3>
+          <div class="table-wrap compact-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Region / geography</th>
+                  <th>Details</th>
+                  <th>Sensitivity</th>
+                </tr>
+              </thead>
+              <tbody id="geographyBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="section-schedule">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">10</p>
+            <h2>Update Schedule Summary</h2>
+          </div>
+        </div>
+        <p id="noteSchedule" class="section-note"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data category</th>
+                <th>Update frequency</th>
+                <th>Best time to update</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="section-sources">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">11</p>
+            <h2>Quick Reference Sources</h2>
+          </div>
+        </div>
+        <p id="noteSources" class="section-note"></p>
+        <div id="sourceGroups" class="three-panel"></div>
+      </section>
+    </main>
+
+    <div id="infoTooltip" class="info-tooltip" role="dialog" aria-live="polite" hidden></div>
+
+    <script src="venue.js?v=20260514-14"></script>
+  </body>
+</html>

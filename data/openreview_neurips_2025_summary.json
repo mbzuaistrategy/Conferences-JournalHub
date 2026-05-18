@@ -1,0 +1,562 @@
+{
+  "key": "neurips_2025",
+  "hub_venue_id": "neurips",
+  "integration": "OpenReview Venue Sync",
+  "display_name": "NeurIPS 2025",
+  "venue_kind": "Conference",
+  "openreview_venue_id": "NeurIPS.cc/2025/Conference",
+  "api_base": "https://api2.openreview.net",
+  "last_synced_utc": "2026-05-14T12:41:53Z",
+  "source_urls": {
+    "venue_group": "https://openreview.net/group?id=NeurIPS.cc/2025/Conference",
+    "notes_api": "https://api2.openreview.net/notes?content.venueid=NeurIPS.cc%2F2025%2FConference"
+  },
+  "venue_metadata": {
+    "submission_invitation_id": "NeurIPS.cc/2025/Conference/-/Submission",
+    "submission_venue_id": "NeurIPS.cc/2025/Conference/Submission",
+    "withdrawn_venue_id": "NeurIPS.cc/2025/Conference/Withdrawn_Submission",
+    "desk_rejected_venue_id": "NeurIPS.cc/2025/Conference/Desk_Rejected_Submission",
+    "rejected_venue_id": "NeurIPS.cc/2025/Conference/Rejected_Submission",
+    "website": "https://neurips.cc/",
+    "location": "San Diego, USA",
+    "contact": "pc2025@neurips.cc"
+  },
+  "availability": {
+    "accepted_paper_metadata": "Available",
+    "author_metadata": "Available",
+    "submission_metadata": "Public accepted-note sync only; broader submission-state access depends on venue visibility rules.",
+    "decision_metadata": "Accepted-note venue labels are available; full decision-note harvesting is not included in this summary sync."
+  },
+  "summary": {
+    "submission_count_public": 5540,
+    "accepted_paper_count_public": 5286,
+    "withdrawn_count_public": 0,
+    "desk_rejected_count_public": 0,
+    "rejected_count_public": 254,
+    "acceptance_rate_public": 95.42,
+    "unique_authors_public": 20782,
+    "author_slots_public": 29244,
+    "average_authors_per_paper_public": 5.53,
+    "presentation_breakdown_public": {
+      "oral": 77,
+      "spotlight": 687,
+      "poster": 4522,
+      "other": 0
+    },
+    "top_primary_areas_public": [
+      {
+        "area": "deep_learning",
+        "papers": 1685
+      },
+      {
+        "area": "applications",
+        "papers": 982
+      },
+      {
+        "area": "theory",
+        "papers": 476
+      },
+      {
+        "area": "social_and_economic_aspects_of_machine_learning",
+        "papers": 393
+      },
+      {
+        "area": "reinforcement_learning",
+        "papers": 350
+      },
+      {
+        "area": "general_machine_learning",
+        "papers": 345
+      },
+      {
+        "area": "machine_learning_for_sciences",
+        "papers": 325
+      },
+      {
+        "area": "probabilistic_methods",
+        "papers": 206
+      },
+      {
+        "area": "optimization",
+        "papers": 196
+      },
+      {
+        "area": "neuroscience_and_cognitive_science",
+        "papers": 162
+      }
+    ],
+    "top_keywords_public": [
+      {
+        "keyword": "Large Language Models",
+        "papers": 179
+      },
+      {
+        "keyword": "Reinforcement Learning",
+        "papers": 159
+      },
+      {
+        "keyword": "LLM",
+        "papers": 123
+      },
+      {
+        "keyword": "reinforcement learning",
+        "papers": 92
+      },
+      {
+        "keyword": "Large Language Model",
+        "papers": 85
+      },
+      {
+        "keyword": "large language models",
+        "papers": 84
+      },
+      {
+        "keyword": "Diffusion Models",
+        "papers": 83
+      },
+      {
+        "keyword": "LLMs",
+        "papers": 61
+      },
+      {
+        "keyword": "Reasoning",
+        "papers": 59
+      },
+      {
+        "keyword": "diffusion models",
+        "papers": 58
+      },
+      {
+        "keyword": "Representation Learning",
+        "papers": 48
+      },
+      {
+        "keyword": "interpretability",
+        "papers": 45
+      },
+      {
+        "keyword": "reasoning",
+        "papers": 43
+      },
+      {
+        "keyword": "Interpretability",
+        "papers": 42
+      },
+      {
+        "keyword": "Deep Learning",
+        "papers": 42
+      }
+    ]
+  },
+  "evidence_sample": [
+    {
+      "number": 29297,
+      "title": "Time-o1: Time-Series Forecasting Needs Transformed Label Alignment",
+      "authors": [
+        "Hao Wang",
+        "Licheng Pan",
+        "Zhichao Chen",
+        "Xu Chen",
+        "Qingyang Dai",
+        "Lei Wang",
+        "Haoxuan Li",
+        "Zhouchen Lin"
+      ],
+      "author_count": 8,
+      "primary_area": "applications",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "RxWILaXuhb",
+      "note_id": "RxWILaXuhb",
+      "pdf_url": "https://openreview.net/pdf/53f26f93c97ec8286da63bd8230771dd1c838499.pdf"
+    },
+    {
+      "number": 29260,
+      "title": "REVE: A Foundation Model for EEG - Adapting to Any Setup with Large-Scale Pretraining on 25,000 Subjects",
+      "authors": [
+        "Yassine El Ouahidi",
+        "Jonathan Lys",
+        "Philipp Thölke",
+        "Nicolas Farrugia",
+        "Bastien Pasdeloup",
+        "Vincent Gripon",
+        "Karim Jerbi",
+        "Giulia Lioi"
+      ],
+      "author_count": 8,
+      "primary_area": "neuroscience_and_cognitive_science",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "ZeFMtRBy4Z",
+      "note_id": "ZeFMtRBy4Z",
+      "pdf_url": "https://openreview.net/pdf/0b9fb85ecc9a62002866ac3fb9367e22d13fa0db.pdf"
+    },
+    {
+      "number": 29227,
+      "title": "ModHiFi: Identifying High Fidelity predictive components for Model Modification",
+      "authors": [
+        "Dhruva Kashyap",
+        "Chaitanya Murti",
+        "Pranav K Nayak",
+        "Tanay Narshana",
+        "Chiranjib Bhattacharyya"
+      ],
+      "author_count": 5,
+      "primary_area": "deep_learning",
+      "venue_label": "NeurIPS 2025 spotlight",
+      "forum_id": "lClK4uBxSG",
+      "note_id": "lClK4uBxSG",
+      "pdf_url": "https://openreview.net/pdf/540a7960e800d4bbd7de9a93e80daae00417007d.pdf"
+    },
+    {
+      "number": 29206,
+      "title": "The Structure of Relation Decoding Linear Operators in Large Language Models",
+      "authors": [
+        "Miranda Anna Christ",
+        "Adrián Csiszárik",
+        "Gergely Becsó",
+        "Dániel Varga"
+      ],
+      "author_count": 4,
+      "primary_area": "deep_learning",
+      "venue_label": "NeurIPS 2025 spotlight",
+      "forum_id": "XsBzmJzJ2l",
+      "note_id": "XsBzmJzJ2l",
+      "pdf_url": "https://openreview.net/pdf/ed3dd009ac0424ecb2d27ab9be7041714b6d8359.pdf"
+    },
+    {
+      "number": 29190,
+      "title": "Vulnerable Data-Aware Adversarial Training",
+      "authors": [
+        "Yuqi Feng",
+        "Jiahao Fan",
+        "Yanan Sun"
+      ],
+      "author_count": 3,
+      "primary_area": "deep_learning",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "yrrU5YChQr",
+      "note_id": "yrrU5YChQr",
+      "pdf_url": "https://openreview.net/pdf/0c873f68a38655feeef37be13f358ee0fb16d4da.pdf"
+    },
+    {
+      "number": 29188,
+      "title": "Tight analyses of first-order methods with error feedback",
+      "authors": [
+        "Daniel Berg Thomsen",
+        "Adrien Taylor",
+        "Aymeric Dieuleveut"
+      ],
+      "author_count": 3,
+      "primary_area": "optimization",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "hlPk6Hi43e",
+      "note_id": "hlPk6Hi43e",
+      "pdf_url": "https://openreview.net/pdf/430c8de644d29f3fb718af3fc205e81058f9697a.pdf"
+    },
+    {
+      "number": 29184,
+      "title": "Cost-Sensitive Freeze-thaw Bayesian Optimization for Efficient Hyperparameter Tuning",
+      "authors": [
+        "Dong Bok Lee",
+        "Aoxuan Silvia Zhang",
+        "Byungjoo Kim",
+        "Junhyeon Park",
+        "Steven Adriaensen",
+        "Juho Lee",
+        "Sung Ju Hwang",
+        "Hae Beom Lee"
+      ],
+      "author_count": 8,
+      "primary_area": "deep_learning",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "ZUb4JpNoJe",
+      "note_id": "ZUb4JpNoJe",
+      "pdf_url": "https://openreview.net/pdf/79a85aa9bc6cde3ef5a0bb5ef4eab81a8fd3abdc.pdf"
+    },
+    {
+      "number": 29178,
+      "title": "Novel Exploration via Orthogonality",
+      "authors": [
+        "Andreas Theophilou",
+        "Özgür Şimşek"
+      ],
+      "author_count": 2,
+      "primary_area": "reinforcement_learning",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "yJS1eZSNUv",
+      "note_id": "yJS1eZSNUv",
+      "pdf_url": "https://openreview.net/pdf/abec5fe5deeb22188d5d3dbfeca748fdeaa6404b.pdf"
+    },
+    {
+      "number": 29164,
+      "title": "The Good, the Bad and the Ugly: Meta-Analysis of Watermarks, Transferable Attacks and Adversarial Defenses",
+      "authors": [
+        "Grzegorz Gluch",
+        "Berkant Turan",
+        "Sai Ganesh Nagarajan",
+        "Sebastian Pokutta"
+      ],
+      "author_count": 4,
+      "primary_area": "theory",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "NVDrWBwJTV",
+      "note_id": "NVDrWBwJTV",
+      "pdf_url": "https://openreview.net/pdf/a6c63ae8da02435dcd8434bb50bfb055c26faaf3.pdf"
+    },
+    {
+      "number": 29157,
+      "title": "Improved Algorithms for Overlapping and Robust Clustering of Edge-Colored Hypergraphs: An LP-Based Combinatorial Approach",
+      "authors": [
+        "Changyeol Lee",
+        "Yongho Shin",
+        "Hyung-Chan An"
+      ],
+      "author_count": 3,
+      "primary_area": "general_machine_learning",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "F3DrgOZYc6",
+      "note_id": "F3DrgOZYc6",
+      "pdf_url": "https://openreview.net/pdf/a3b2b24ff239ece246bf0202dc21172e4ddc715c.pdf"
+    },
+    {
+      "number": 29127,
+      "title": "GoalLadder: Incremental Goal Discovery with Vision-Language Models",
+      "authors": [
+        "Alexey Zakharov",
+        "Shimon Whiteson"
+      ],
+      "author_count": 2,
+      "primary_area": "reinforcement_learning",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "BiowiwzQaO",
+      "note_id": "BiowiwzQaO",
+      "pdf_url": "https://openreview.net/pdf/1bd1725eab30686d6f19c7b22db26e952e0088e3.pdf"
+    },
+    {
+      "number": 29119,
+      "title": "CADGrasp: Learning Contact and Collision Aware General Dexterous Grasping in Cluttered Scenes",
+      "authors": [
+        "Jiyao Zhang",
+        "Zhiyuan Ma",
+        "Tianhao Wu",
+        "Zeyuan Chen",
+        "Hao Dong"
+      ],
+      "author_count": 5,
+      "primary_area": "applications",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "CB8jwNE2vV",
+      "note_id": "CB8jwNE2vV",
+      "pdf_url": "https://openreview.net/pdf/adac0cb755f3a9f9086a4a62c38b5f41cc58206b.pdf"
+    },
+    {
+      "number": 29103,
+      "title": "KLASS: KL-Guided Fast Inference in Masked Diffusion Models",
+      "authors": [
+        "Seo Hyun Kim",
+        "Sunwoo Hong",
+        "Hojung Jung",
+        "Youngrok Park",
+        "Se-Young Yun"
+      ],
+      "author_count": 5,
+      "primary_area": "deep_learning",
+      "venue_label": "NeurIPS 2025 spotlight",
+      "forum_id": "gOG9Zoyn4R",
+      "note_id": "gOG9Zoyn4R",
+      "pdf_url": "https://openreview.net/pdf/e5d6b78c9b1c9df5c9f7d513c8e643f790928834.pdf"
+    },
+    {
+      "number": 29077,
+      "title": "HM3: Hierarchical Multi-Objective Model Merging for Pretrained Models",
+      "authors": [
+        "Yu Zhou",
+        "Xingyu Wu",
+        "Jibin Wu",
+        "Liang Feng",
+        "KC Tan"
+      ],
+      "author_count": 5,
+      "primary_area": "deep_learning",
+      "venue_label": "NeurIPS 2025 spotlight",
+      "forum_id": "JeP0lpusYw",
+      "note_id": "JeP0lpusYw",
+      "pdf_url": "https://openreview.net/pdf/4458c41d6973c01afd92fa290015347f767d7d67.pdf"
+    },
+    {
+      "number": 29040,
+      "title": "Router-R1: Teaching LLMs Multi-Round Routing and Aggregation via Reinforcement Learning",
+      "authors": [
+        "Haozhen Zhang",
+        "Tao Feng",
+        "Jiaxuan You"
+      ],
+      "author_count": 3,
+      "primary_area": "deep_learning",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "DWf4vroKWJ",
+      "note_id": "DWf4vroKWJ",
+      "pdf_url": "https://openreview.net/pdf/363710ed9012131f837da723473810ad47f9d2c9.pdf"
+    },
+    {
+      "number": 29032,
+      "title": "Structure-Aware Spectral Sparsification via Uniform Edge Sampling",
+      "authors": [
+        "Kaiwen He",
+        "Petros Drineas",
+        "Rajiv Khanna"
+      ],
+      "author_count": 3,
+      "primary_area": "theory",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "Z4eFqgYbha",
+      "note_id": "Z4eFqgYbha",
+      "pdf_url": "https://openreview.net/pdf/cfad55f4ec2404ea6fb2c334c27fc8bde3129720.pdf"
+    },
+    {
+      "number": 29019,
+      "title": "Information-Theoretic Discrete Diffusion",
+      "authors": [
+        "Moongyu Jeon",
+        "Sangwoo Shin",
+        "Dongjae Jeon",
+        "Albert No"
+      ],
+      "author_count": 4,
+      "primary_area": "theory",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "B2iPEX5A9c",
+      "note_id": "B2iPEX5A9c",
+      "pdf_url": "https://openreview.net/pdf/9b4e154703fd904ac9ee0a421f77a7013e3b4e1a.pdf"
+    },
+    {
+      "number": 29012,
+      "title": "From Euler to AI: Unifying Formulas for Mathematical Constants",
+      "authors": [
+        "Tomer Raz",
+        "Michael Shalyt",
+        "Elyasheev Leibtag",
+        "Rotem Kalisch",
+        "Shachar Weinbaum",
+        "Yaron Hadad",
+        "Ido Kaminer"
+      ],
+      "author_count": 7,
+      "primary_area": "machine_learning_for_sciences",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "cNqMAmpZh4",
+      "note_id": "cNqMAmpZh4",
+      "pdf_url": "https://openreview.net/pdf/f55f320fc899be57cfb3d8129ece9f565cbf6b97.pdf"
+    },
+    {
+      "number": 29010,
+      "title": "CVGL: Causal Learning and Geometric Topology",
+      "authors": [
+        "Songsong Ouyang",
+        "Yingying Zhu"
+      ],
+      "author_count": 2,
+      "primary_area": "deep_learning",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "1CqEAuRzHc",
+      "note_id": "1CqEAuRzHc",
+      "pdf_url": "https://openreview.net/pdf/ed21233ac6504507881cd2f1f52259032ea8049b.pdf"
+    },
+    {
+      "number": 28978,
+      "title": "Q-Palette: Fractional-Bit Quantizers Toward Optimal Bit Allocation for Efficient LLM Deployment",
+      "authors": [
+        "Deokjae Lee",
+        "Hyun Oh Song"
+      ],
+      "author_count": 2,
+      "primary_area": "deep_learning",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "l4F50jpiVH",
+      "note_id": "l4F50jpiVH",
+      "pdf_url": "https://openreview.net/pdf/518ecfba9ed223f4e43c3783e924fd758b01eb9e.pdf"
+    },
+    {
+      "number": 28972,
+      "title": "Neural Evolution Strategy for Black-box Pareto Set Learning",
+      "authors": [
+        "Chengyu LU",
+        "Zhenhua Li",
+        "Xi Lin",
+        "Ji Cheng",
+        "Qingfu Zhang"
+      ],
+      "author_count": 5,
+      "primary_area": "optimization",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "pQ0D0vdjJv",
+      "note_id": "pQ0D0vdjJv",
+      "pdf_url": "https://openreview.net/pdf/4b2db5ee2622eb9a6538f70238cc26d91a118cef.pdf"
+    },
+    {
+      "number": 28967,
+      "title": "Structured Sparse Transition Matrices to Enable State Tracking in State-Space Models",
+      "authors": [
+        "Aleksandar Terzic",
+        "Nicolas Menet",
+        "Michael Hersche",
+        "Thomas Hofmann",
+        "Abbas Rahimi"
+      ],
+      "author_count": 5,
+      "primary_area": "deep_learning",
+      "venue_label": "NeurIPS 2025 spotlight",
+      "forum_id": "RDbuSCWhad",
+      "note_id": "RDbuSCWhad",
+      "pdf_url": "https://openreview.net/pdf/0e83e1ab7e0aace90a87b9ec410932a6355e3af2.pdf"
+    },
+    {
+      "number": 28959,
+      "title": "Towards Generalizable 3D Human Pose Estimation via Ensembles on Flat Loss Landscapes",
+      "authors": [
+        "Jumin Han",
+        "Jun-Hee Kim",
+        "Seong-Whan Lee"
+      ],
+      "author_count": 3,
+      "primary_area": "applications",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "nZ4mFzCZIx",
+      "note_id": "nZ4mFzCZIx",
+      "pdf_url": "https://openreview.net/pdf/0edb31f91b377ff5ca5475fa2322708dccca5018.pdf"
+    },
+    {
+      "number": 28951,
+      "title": "Cross-modal Associations in Vision and Language Models: Revisiting the Bouba-Kiki Effect",
+      "authors": [
+        "Tom Kouwenhoven",
+        "Kiana Shahrasbi",
+        "Tessa Verhoef"
+      ],
+      "author_count": 3,
+      "primary_area": "evaluation",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "gkcU26BOml",
+      "note_id": "gkcU26BOml",
+      "pdf_url": "https://openreview.net/pdf/58f4768cf595d4f408c01015954cec5e3a3d83c6.pdf"
+    },
+    {
+      "number": 28946,
+      "title": "How Data Mixing Shapes In-Context Learning: Asymptotic Equivalence for Transformers with MLPs",
+      "authors": [
+        "Samet Demir",
+        "Zafer Dogan"
+      ],
+      "author_count": 2,
+      "primary_area": "theory",
+      "venue_label": "NeurIPS 2025 poster",
+      "forum_id": "615vk8hmeH",
+      "note_id": "615vk8hmeH",
+      "pdf_url": "https://openreview.net/pdf/ba423faf770195f239b5b88c0a32bfac0ffea0f4.pdf"
+    }
+  ],
+  "update_instructions": [
+    "Run this script again for the same venue-cycle after OpenReview updates public notes.",
+    "Use the accepted-paper summary for monitoring and evidence collection.",
+    "For institution- or geography-level benchmarking, enrich affiliations from OpenReview, proceedings, OpenAlex, or Semantic Scholar before treating counts as complete."
+  ]
+}

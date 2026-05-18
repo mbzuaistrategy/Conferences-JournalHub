@@ -1,0 +1,20 @@
+{
+  "_comment": "Supported OpenReview venues for dashboard sync. Add one object per venue-cycle that should be refreshed from OpenReview.",
+  "last_updated": "2026-05-14",
+  "venues": [
+    {
+      "key": "neurips_2025",
+      "hub_venue_id": "neurips",
+      "display_name": "NeurIPS 2025",
+      "venue_kind": "Conference",
+      "openreview_venue_id": "NeurIPS.cc/2025/Conference",
+      "api_base": "https://api2.openreview.net",
+      "status": "Active",
+      "supports_public_accepted_notes": true,
+      "supports_public_submission_notes": false,
+      "supports_public_decision_replies": "Needs verification",
+      "output_summary": "data/openreview_neurips_2025_summary.json",
+      "notes": "Use this venue as the first OpenReview-backed workflow for the dashboard."
+    }
+  ]
+}

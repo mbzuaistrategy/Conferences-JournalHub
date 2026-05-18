@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Academic Venue Intelligence Hub</title>
-    <link rel="stylesheet" href="styles.css?v=20260517-3">
+    <link rel="stylesheet" href="styles.css?v=20260518-4">
   </head>
   <body>
     <header class="topbar">
@@ -125,6 +125,190 @@
         <div id="treemapTooltip" class="info-tooltip" hidden></div>
       </section>
 
+      <section class="panel openreview-papers-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Conference Publications</p>
+            <h2>Live Conference Paper Search</h2>
+          </div>
+          <span id="openreviewPapersResultCount" class="muted">--</span>
+        </div>
+        <p class="section-note">Search across OpenReview-backed conference papers by venue, year, author, institution, topic, or acceptance status. Journals and distinctions stay on curated local data.</p>
+        <div class="toolbar openreview-toolbar">
+          <label>
+            Venue
+            <select id="openreviewVenueFilter">
+              <option value="">All conferences</option>
+            </select>
+          </label>
+          <label>
+            Year
+            <select id="openreviewYearFilter">
+              <option value="">All years</option>
+            </select>
+          </label>
+          <label>
+            Author
+            <input id="openreviewAuthorFilter" type="search" placeholder="Search author">
+          </label>
+          <label>
+            Institution
+            <input id="openreviewInstitutionFilter" type="search" placeholder="Search institution">
+          </label>
+          <label>
+            Topic
+            <input id="openreviewThemeFilter" type="search" placeholder="Search title, keyword, or topic">
+          </label>
+          <label>
+            Decision
+            <select id="openreviewDecisionFilter">
+              <option value="">All decisions</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Needs verification">Needs verification</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select id="openreviewStatusFilter">
+              <option value="">All statuses</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Needs verification">Needs verification</option>
+            </select>
+          </label>
+          <label>
+            Verification
+            <select id="openreviewVerificationFilter">
+              <option value="">All verification states</option>
+              <option value="Fetched from OpenReview">Fetched from OpenReview</option>
+              <option value="Needs verification">Needs verification</option>
+            </select>
+          </label>
+          <button id="openreviewRefreshSelected" type="button" class="secondary-button">Refresh selected</button>
+          <button id="openreviewRefreshAll" type="button" class="secondary-button">Refresh all</button>
+        </div>
+        <div class="summary-grid publication-summary-grid" aria-label="Conference publication summary">
+          <article class="kpi-card">
+            <span>Source</span>
+            <strong id="openreviewSummarySource">--</strong>
+          </article>
+          <article class="kpi-card">
+            <span>Venue / year</span>
+            <strong id="openreviewSummaryVenueYear">--</strong>
+          </article>
+          <article class="kpi-card">
+            <span>Last fetch</span>
+            <strong id="openreviewSummaryFetchDate">--</strong>
+          </article>
+          <article class="kpi-card attention">
+            <span>Verification status</span>
+            <strong id="openreviewSummaryVerification">--</strong>
+          </article>
+        </div>
+        <div class="subpanel-grid">
+          <section class="subpanel">
+            <h3>Top recurring authors <button type="button" class="info-icon" data-openreview-info="authors" aria-label="View OpenReview source information">ℹ️</button></h3>
+            <div class="table-wrap compact-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Author</th>
+                    <th>Papers</th>
+                    <th>Verification</th>
+                  </tr>
+                </thead>
+                <tbody id="openreviewRecurringAuthorsBody"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="subpanel">
+            <h3>Top institutions <button type="button" class="info-icon" data-openreview-info="institutions" aria-label="View OpenReview source information">ℹ️</button></h3>
+            <div class="table-wrap compact-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Institution</th>
+                    <th>Papers</th>
+                    <th>Verification</th>
+                  </tr>
+                </thead>
+                <tbody id="openreviewTopInstitutionsBody"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="subpanel">
+            <h3>Research themes <button type="button" class="info-icon" data-openreview-info="themes" aria-label="View OpenReview source information">ℹ️</button></h3>
+            <div class="table-wrap compact-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Theme</th>
+                    <th>Papers</th>
+                    <th>Verification</th>
+                  </tr>
+                </thead>
+                <tbody id="openreviewResearchThemesBody"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="subpanel">
+            <h3>Industry vs academia <button type="button" class="info-icon" data-openreview-info="sector" aria-label="View OpenReview source information">ℹ️</button></h3>
+            <div class="table-wrap compact-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Papers</th>
+                    <th>Verification</th>
+                  </tr>
+                </thead>
+                <tbody id="openreviewSectorSplitBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <section class="subpanel horizontal-subpanel">
+          <h3>Conference paper records <button type="button" class="info-icon" data-openreview-info="papers" aria-label="View OpenReview source information">ℹ️</button></h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Venue</th>
+                  <th>Year</th>
+                  <th>Title</th>
+                  <th>Authors</th>
+                  <th>Affiliations</th>
+                  <th>Topics</th>
+                  <th>Decision</th>
+                  <th>Status</th>
+                  <th>Verification</th>
+                  <th>OpenReview</th>
+                </tr>
+              </thead>
+              <tbody id="openreviewPapersBody"></tbody>
+            </table>
+          </div>
+          <p id="openreviewEmptyState" class="empty-state" hidden>No conference publication records match the current filters.</p>
+        </section>
+        <section class="subpanel horizontal-subpanel">
+          <h3>Geographic distribution <button type="button" class="info-icon" data-openreview-info="geography" aria-label="View OpenReview source information">ℹ️</button></h3>
+          <div class="table-wrap compact-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Location</th>
+                  <th>Papers</th>
+                  <th>Verification</th>
+                </tr>
+              </thead>
+              <tbody id="openreviewGeographyBody"></tbody>
+            </table>
+          </div>
+        </section>
+        <div id="openreviewInfoTooltip" class="info-tooltip" hidden></div>
+      </section>
+
       <section class="panel">
         <div class="section-heading">
           <div>
@@ -157,6 +341,6 @@
       </section>
     </main>
 
-    <script src="app.js?v=20260518-9"></script>
+    <script src="app.js?v=20260518-12"></script>
   </body>
 </html>

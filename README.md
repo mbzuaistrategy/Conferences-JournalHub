@@ -25,6 +25,8 @@ The first detailed venue profile is NeurIPS.
 - `data/conference_publication_sources.json` - conference-only publication source map, including which conferences are OpenReview-supported.
 - `data/conference_publications.json` and `data/conference_publications.csv` - conference-only publication records used by the dashboard.
 - `scripts/fetch_conference_publications_openreview.py` - conference-only OpenReview fetcher that updates the publication exports and source metadata.
+- `scripts/sync_conference_publications.py` - scheduler-ready runner that refreshes all configured OpenReview-supported conference cycles in one command.
+- `scripts/openreview_api.py` - live FastAPI backend for conference-only OpenReview search, summaries, years, and refresh endpoints.
 
 ## Dashboard
 
@@ -38,6 +40,7 @@ The dashboard reads directly from the `data` folder:
 
 - Edit `data/venues.csv` to add venues, update the home-page KPI table fields, assign tiers, and power home-page filters.
 - Edit `data/venue_profiles.json` to power the NeurIPS profile page and report sections.
+- Run `python scripts/openreview_api.py` to expose live OpenReview-backed conference publication search and summary endpoints on `http://127.0.0.1:8001`.
 - Edit `data/criteria.json` only when the underlying assessment framework changes. The current profile page no longer displays a separate assessment-criteria block.
 - OpenReview is now a backend data source for conference publication records only, not a standalone page. The home dashboard reads the latest conference publication export and joins it into conference-facing search and treemap behavior behind the scenes.
 - The home-page `Research Prestige Map: Venues, Journals & Distinctions` is a single treemap driven from the full master venue list in `data/venues.csv`, with OpenReview paper data joined in where available.
@@ -187,16 +190,43 @@ Important caveats:
 
 The paper-level OpenReview connector is now treated as the primary publication-data source for conference venues that are configured as OpenReview-supported. It does not apply to journals or distinctions.
 
+The website does not call OpenReview directly in the browser for conference publication updates. Instead:
+
+- `scripts/openreview_api.py` provides a live backend API for conference-only OpenReview data
+- request-time backend fetches use caching so they do not hammer OpenReview
+- `data/conference_publications.json` and `data/conference_publications.csv` remain file-backed cache/export artifacts
+- both the home dashboard and conference detail pages read conference publication data through the backend when it is available, and fall back to cached exports if the API is down
+
 Install dependency:
 
 ```text
 pip install openreview-py
 ```
 
+Run the live backend API:
+
+```text
+python scripts/openreview_api.py
+```
+
+Key endpoints:
+
+- `GET /api/conferences/openreview/search`
+- `GET /api/conferences/openreview/summary`
+- `GET /api/conferences/openreview/years`
+- `POST /api/conferences/openreview/refresh`
+- `POST /api/conferences/openreview/refresh-all`
+
 Run the conference publication fetch script:
 
 ```text
 python scripts/fetch_conference_publications_openreview.py --venue NeurIPS --year 2025
+```
+
+Run the scheduler-ready nightly sync for all configured OpenReview-supported conferences:
+
+```text
+python scripts/sync_conference_publications.py
 ```
 
 The fetch command prints:
@@ -224,9 +254,27 @@ What the script writes:
 - updated fetch metadata back into `data/conference_publication_sources.json`
 - updated conference publication-source fields in `data/venues.csv`
 
+What the nightly sync does:
+
+- reads `data/conference_publication_sources.json`
+- selects only records where `venue_type = Conference` and `openreview_supported = true`
+- runs the per-venue fetcher for each configured venue/year
+- refreshes the shared conference publication cache used by the website
+
+How the live backend behaves:
+
+- conferences only
+- journals and distinctions do not use OpenReview
+- public OpenReview data only
+- if a conference/year is supported and stale, the backend refreshes it on demand
+- if OpenReview does not publicly expose the full submission pool, the dashboard keeps those values as `Needs verification` or `Not publicly available`
+- if a live fetch fails, the backend preserves previously good cached records where possible
+
 How the dashboard uses those files:
 
 - `dashboard/index.html` reads the conference publication export in the background
+- `dashboard/venue.html` reads the same conference publication export for supported conference profile pages
+- when `scripts/openreview_api.py` is running, both pages prefer the live backend API and use the cached exports as fallback
 - conference publication records power conference-only paper joins for:
   - publication count
   - accepted paper count
@@ -250,14 +298,16 @@ Fields that often require manual verification:
 - institution sector classification
 - geographic distribution
 - any conference marked `Needs alternate source`
+- any year where OpenReview does not publicly expose paper-level records
 
 After each conference cycle:
 
 1. update `data/conference_publication_sources.json`
-2. run `python scripts/fetch_conference_publications_openreview.py --venue <VenueName> --year <Year>`
-3. refresh `dashboard/index.html`
-4. if the connector reports missing fields, keep those cells as `Needs verification`
-5. use the exported conference publication data to supplement curated venue records rather than overwriting verified manual records blindly
+2. run `python scripts/fetch_conference_publications_openreview.py --venue <VenueName> --year <Year>` for a single conference cycle, or `python scripts/sync_conference_publications.py` to refresh every configured OpenReview-supported conference
+3. run `python scripts/openreview_api.py` if you want live conference publication search in the dashboard
+4. refresh `dashboard/index.html`
+5. if the connector reports missing fields, keep those cells as `Needs verification`
+6. use the exported conference publication data to supplement curated venue records rather than overwriting verified manual records blindly
 
 ## Section Updates
 

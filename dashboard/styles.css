@@ -68,6 +68,27 @@ a {
   text-decoration: none;
 }
 
+.table-link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0b6a86;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+
+.table-link-button:hover,
+.table-link-button:focus-visible {
+  text-decoration: underline;
+}
+
+.table-link-button.is-selected {
+  color: #083344;
+  text-decoration: underline;
+}
+
 .topbar-links {
   display: flex;
   gap: 10px;
@@ -647,6 +668,10 @@ tbody tr:hover {
   margin-top: 22px;
 }
 
+.publication-summary-grid {
+  margin-top: 18px;
+}
+
 .subpanel h3 {
   font-size: 16px;
   margin: 0 0 12px;
@@ -771,6 +796,51 @@ tbody tr:hover {
   background: #64748b;
 }
 
+.treemap-tile[data-volume="volume-1"] {
+  background: #dbeafe;
+  color: #17324d;
+}
+
+.treemap-tile[data-volume="volume-1"] .treemap-tile-meta {
+  color: rgba(23, 50, 77, 0.72);
+}
+
+.treemap-tile[data-volume="volume-2"] {
+  background: #86efac;
+  color: #12331f;
+}
+
+.treemap-tile[data-volume="volume-2"] .treemap-tile-meta {
+  color: rgba(18, 51, 31, 0.72);
+}
+
+.treemap-tile[data-volume="volume-3"] {
+  background: #2dd4bf;
+  color: #10343a;
+}
+
+.treemap-tile[data-volume="volume-3"] .treemap-tile-meta {
+  color: rgba(16, 52, 58, 0.78);
+}
+
+.treemap-tile[data-volume="volume-4"] {
+  background: #f59e0b;
+  color: #3b2304;
+}
+
+.treemap-tile[data-volume="volume-4"] .treemap-tile-meta {
+  color: rgba(59, 35, 4, 0.72);
+}
+
+.treemap-tile[data-volume="volume-5"] {
+  background: #ef4444;
+  color: #fff7f7;
+}
+
+.treemap-tile[data-volume="volume-5"] .treemap-tile-meta {
+  color: rgba(255, 247, 247, 0.82);
+}
+
 .treemap-tile-name {
   display: -webkit-box;
   font-size: 13px;
@@ -814,6 +884,127 @@ tbody tr:hover {
 }
 
 .tile-sm .treemap-tile-meta {
+  display: none;
+}
+
+.institution-treemap-panel {
+  margin-top: 16px;
+}
+
+.institution-treemap-panel .conference-treemap {
+  background:
+    radial-gradient(circle at top left, rgba(45, 212, 191, 0.18), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.14), transparent 28%),
+    #f4f7fb;
+  min-height: 190px;
+  padding: 8px;
+}
+
+.institution-treemap-panel .treemap-summary {
+  font-size: 10px;
+  margin-bottom: 8px;
+}
+
+.institution-treemap-panel .treemap-unified-grid {
+  gap: 4px;
+  grid-auto-rows: minmax(24px, 1fr);
+  min-height: 150px;
+}
+
+.institution-treemap-panel .treemap-tile {
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+  font: inherit;
+  gap: 3px;
+  justify-content: space-between;
+  min-height: 0;
+  padding: 4px 5px;
+  text-align: left;
+}
+
+.institution-treemap-panel .treemap-tile:hover,
+.institution-treemap-panel .treemap-tile:focus-visible {
+  box-shadow: 0 10px 18px rgba(15, 23, 42, 0.15);
+  transform: translateY(-1px);
+}
+
+.institution-treemap-panel .treemap-tile.is-selected {
+  box-shadow: 0 0 0 2px rgba(8, 51, 68, 0.28), 0 10px 18px rgba(15, 23, 42, 0.18);
+  transform: translateY(-1px);
+}
+
+.institution-treemap-panel .treemap-tile-name {
+  font-size: 10px;
+  font-weight: 760;
+  line-height: 1.1;
+  -webkit-line-clamp: 2;
+}
+
+.institution-treemap-stats {
+  align-items: baseline;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.institution-treemap-value {
+  font-size: clamp(10px, 1vw, 15px);
+  font-weight: 820;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.institution-treemap-percent {
+  font-size: 8px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.institution-treemap-panel .treemap-tile-meta {
+  font-size: 7px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  margin-top: 0;
+  text-transform: uppercase;
+}
+
+.institution-treemap-panel .tile-xl {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.institution-treemap-panel .tile-lg {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.institution-treemap-panel .tile-md {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.institution-treemap-panel .tile-sm {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.institution-treemap-panel .tile-xl .institution-treemap-value {
+  font-size: clamp(12px, 1.2vw, 18px);
+}
+
+.institution-treemap-panel .tile-lg .institution-treemap-value {
+  font-size: clamp(11px, 1.1vw, 16px);
+}
+
+.institution-treemap-panel .tile-sm .institution-treemap-value {
+  font-size: 9px;
+}
+
+.institution-treemap-panel .tile-sm .institution-treemap-percent {
+  font-size: 7px;
+}
+
+.institution-treemap-panel .tile-sm .treemap-tile-meta {
   display: none;
 }
 

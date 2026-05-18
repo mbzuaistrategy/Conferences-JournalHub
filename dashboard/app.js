@@ -5,7 +5,8 @@ const DATA_PATHS = {
   conferencePublicationSources: "../data/conference_publication_sources.json"
 };
 
-const DATA_CACHE_BUST = "20260518-conference-publications-1";
+const DATA_CACHE_BUST = "20260518-conference-publications-3";
+const OPENREVIEW_API_BASE = `http://${window.location.hostname || "127.0.0.1"}:8001/api/conferences/openreview`;
 
 const TIER_OPTIONS = [
   "Tier 1",
@@ -93,8 +94,12 @@ const state = {
   conferencePublicationRuns: [],
   conferencePublicationSources: [],
   openreviewStatus: {},
-  openreviewAnalytics: {}
+  openreviewAnalytics: {},
+  openreviewApiAvailable: false,
+  currentOpenreviewSummary: {}
 };
+
+let openreviewInfoBound = false;
 
 const els = {
   totalVenues: document.querySelector("#totalVenues"),
@@ -117,7 +122,30 @@ const els = {
   indexIntegrity: document.querySelector("#indexIntegrity"),
   venueTableBody: document.querySelector("#venueTableBody"),
   resultCount: document.querySelector("#resultCount"),
-  emptyState: document.querySelector("#emptyState")
+  emptyState: document.querySelector("#emptyState"),
+  openreviewVenueFilter: document.querySelector("#openreviewVenueFilter"),
+  openreviewYearFilter: document.querySelector("#openreviewYearFilter"),
+  openreviewAuthorFilter: document.querySelector("#openreviewAuthorFilter"),
+  openreviewInstitutionFilter: document.querySelector("#openreviewInstitutionFilter"),
+  openreviewThemeFilter: document.querySelector("#openreviewThemeFilter"),
+  openreviewDecisionFilter: document.querySelector("#openreviewDecisionFilter"),
+  openreviewStatusFilter: document.querySelector("#openreviewStatusFilter"),
+  openreviewVerificationFilter: document.querySelector("#openreviewVerificationFilter"),
+  openreviewRefreshSelected: document.querySelector("#openreviewRefreshSelected"),
+  openreviewRefreshAll: document.querySelector("#openreviewRefreshAll"),
+  openreviewSummarySource: document.querySelector("#openreviewSummarySource"),
+  openreviewSummaryVenueYear: document.querySelector("#openreviewSummaryVenueYear"),
+  openreviewSummaryFetchDate: document.querySelector("#openreviewSummaryFetchDate"),
+  openreviewSummaryVerification: document.querySelector("#openreviewSummaryVerification"),
+  openreviewPapersResultCount: document.querySelector("#openreviewPapersResultCount"),
+  openreviewEmptyState: document.querySelector("#openreviewEmptyState"),
+  openreviewPapersBody: document.querySelector("#openreviewPapersBody"),
+  openreviewRecurringAuthorsBody: document.querySelector("#openreviewRecurringAuthorsBody"),
+  openreviewTopInstitutionsBody: document.querySelector("#openreviewTopInstitutionsBody"),
+  openreviewResearchThemesBody: document.querySelector("#openreviewResearchThemesBody"),
+  openreviewSectorSplitBody: document.querySelector("#openreviewSectorSplitBody"),
+  openreviewGeographyBody: document.querySelector("#openreviewGeographyBody"),
+  openreviewInfoTooltip: document.querySelector("#openreviewInfoTooltip")
 };
 
 init();
@@ -139,12 +167,15 @@ async function init() {
     state.conferencePublicationSources = conferencePublicationSourceData.sources || [];
     state.openreviewStatus = getLatestConferenceFetchRun(state.conferencePublicationRuns);
     state.openreviewAnalytics = conferencePublicationData.analytics_by_venue_year || {};
+    await hydrateConferencePublicationApiData();
     console.log("Venue map total records:", state.masterVenues.length);
     console.log("Journal records:", state.masterVenues.filter((record) => String(record.venue_type).toLowerCase().trim() === "journal").length);
     console.log("Venue type values:", [...new Set(state.masterVenues.map((record) => record.venue_type))]);
     populateFilters();
     render();
     bindFilters();
+    bindOpenreviewInfoIcons();
+    await refreshOpenreviewSearchData();
   } catch (error) {
     document.querySelector("main").innerHTML = `
       <div class="error">
@@ -169,6 +200,34 @@ async function fetchJson(path) {
     throw new Error(`Failed to load ${path}`);
   }
   return response.json();
+}
+
+async function fetchApi(path, options = {}) {
+  const response = await fetch(`${OPENREVIEW_API_BASE}${path}`, {
+    headers: {
+      Accept: "application/json",
+      ...(options.headers || {})
+    },
+    ...options
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed for ${path}`);
+  }
+  return response.json();
+}
+
+async function hydrateConferencePublicationApiData() {
+  try {
+    const payload = await fetchApi("/search");
+    if (Array.isArray(payload.records)) {
+      state.openreviewPapers = normalizePaperRecords(payload.records);
+      state.filteredOpenreviewPapers = state.openreviewPapers;
+      state.openreviewApiAvailable = true;
+      state.openreviewStatus = normalizeOpenreviewSourceMetadata(payload.source_metadata || state.openreviewStatus);
+    }
+  } catch (error) {
+    state.openreviewApiAvailable = false;
+  }
 }
 
 function withCacheBust(path) {
@@ -250,6 +309,8 @@ function populateFilters() {
   fillSelect(els.treemapTypeFilter, ["Conference", "Journal", "Distinction"]);
   fillSelect(els.treemapTierFilter, TIER_OPTIONS);
   fillSelect(els.treemapYearFilter, getTreemapYearOptions());
+  fillSelect(els.openreviewVenueFilter, getOpenreviewVenueOptions());
+  fillSelect(els.openreviewYearFilter, getOpenreviewYearOptions());
 }
 
 function fillSelect(select, values) {
@@ -301,6 +362,35 @@ function bindFilters() {
     els.treemapYearFilter.value = "";
     renderConferenceTreemap();
   });
+
+  [
+    els.openreviewVenueFilter,
+    els.openreviewYearFilter,
+    els.openreviewAuthorFilter,
+    els.openreviewInstitutionFilter,
+    els.openreviewThemeFilter,
+    els.openreviewDecisionFilter,
+    els.openreviewStatusFilter,
+    els.openreviewVerificationFilter
+  ].forEach((control) => {
+    if (!control) {
+      return;
+    }
+    control.addEventListener(control.tagName === "INPUT" ? "input" : "change", async () => {
+      if (control === els.openreviewVenueFilter) {
+        await updateOpenreviewYearOptions();
+      }
+      await refreshOpenreviewSearchData();
+    });
+  });
+
+  els.openreviewRefreshSelected?.addEventListener("click", async () => {
+    await refreshOpenreviewSearchData({ forceSelectedRefresh: true });
+  });
+
+  els.openreviewRefreshAll?.addEventListener("click", async () => {
+    await refreshOpenreviewSearchData({ forceAllRefresh: true });
+  });
 }
 
 function matchesFilters(venue) {
@@ -318,6 +408,8 @@ function render() {
   renderConferenceTreemap();
   renderTable();
   renderIndexIntegrity();
+  renderOpenreviewSummaryCards();
+  renderOpenreviewSection();
 }
 
 function renderIndexIntegrity() {
@@ -513,6 +605,102 @@ function getOpenreviewYearOptions() {
     ...state.openreviewPapers.map((record) => String(record.year)),
     state.openreviewStatus.year ? String(state.openreviewStatus.year) : ""
   ].filter(Boolean))).sort((left, right) => Number(right) - Number(left));
+}
+
+async function updateOpenreviewYearOptions() {
+  const current = els.openreviewYearFilter.value;
+  resetSelect(els.openreviewYearFilter, "All years");
+  if (!els.openreviewVenueFilter.value) {
+    fillSelect(els.openreviewYearFilter, getOpenreviewYearOptions());
+    els.openreviewYearFilter.value = current;
+    return;
+  }
+
+  if (state.openreviewApiAvailable) {
+    try {
+      const payload = await fetchApi(`/years?venue=${encodeURIComponent(els.openreviewVenueFilter.value)}`);
+      fillSelect(els.openreviewYearFilter, (payload.years || []).map((value) => String(value)).sort((left, right) => Number(right) - Number(left)));
+      if (current && Array.from(els.openreviewYearFilter.options).some((option) => option.value === current)) {
+        els.openreviewYearFilter.value = current;
+      }
+      return;
+    } catch (error) {
+      state.openreviewApiAvailable = false;
+    }
+  }
+
+  const years = Array.from(new Set(
+    state.openreviewPapers
+      .filter((record) => record.venue === els.openreviewVenueFilter.value)
+      .map((record) => String(record.year))
+  )).sort((left, right) => Number(right) - Number(left));
+  fillSelect(els.openreviewYearFilter, years);
+  if (current && Array.from(els.openreviewYearFilter.options).some((option) => option.value === current)) {
+    els.openreviewYearFilter.value = current;
+  }
+}
+
+function normalizeOpenreviewSourceMetadata(metadata = {}) {
+  return {
+    venue: metadata.venue || state.openreviewStatus.venue || "",
+    year: metadata.year || state.openreviewStatus.year || "",
+    group_id: metadata.group_id || state.openreviewStatus.group_id || "Needs verification",
+    last_fetch_date: metadata.fetch_date || state.openreviewStatus.last_fetch_date || "",
+    fields_retrieved: Array.isArray(metadata.fields_available) ? metadata.fields_available : (state.openreviewStatus.fields_retrieved || []),
+    fields_missing: Array.isArray(metadata.fields_missing) ? metadata.fields_missing : (state.openreviewStatus.fields_missing || []),
+    verification_status: metadata.verification_status || state.openreviewStatus.verification_status || "Needs verification",
+    api_endpoint: OPENREVIEW_API_BASE,
+    publication_data_status: metadata.publication_data_status || state.openreviewStatus.fetch_status || "Needs verification"
+  };
+}
+
+async function refreshOpenreviewSearchData({ forceSelectedRefresh = false, forceAllRefresh = false } = {}) {
+  const selectedVenue = els.openreviewVenueFilter.value;
+  const selectedYear = els.openreviewYearFilter.value;
+
+  try {
+    if (state.openreviewApiAvailable && forceAllRefresh) {
+      await fetchApi("/refresh-all", { method: "POST" });
+    } else if (state.openreviewApiAvailable && forceSelectedRefresh && selectedVenue && selectedYear) {
+      await fetchApi(`/refresh?venue=${encodeURIComponent(selectedVenue)}&year=${encodeURIComponent(selectedYear)}`, { method: "POST" });
+    }
+
+    if (state.openreviewApiAvailable) {
+      const params = new URLSearchParams();
+      if (selectedVenue) params.set("venue", selectedVenue);
+      if (selectedYear) params.set("year", selectedYear);
+      if (els.openreviewAuthorFilter.value) params.set("author", els.openreviewAuthorFilter.value);
+      if (els.openreviewInstitutionFilter.value) params.set("institution", els.openreviewInstitutionFilter.value);
+      if (els.openreviewThemeFilter.value) params.set("topic", els.openreviewThemeFilter.value);
+      if (els.openreviewDecisionFilter.value) params.set("decision", els.openreviewDecisionFilter.value);
+      if (els.openreviewStatusFilter.value) params.set("status", els.openreviewStatusFilter.value);
+      const payload = await fetchApi(`/search?${params.toString()}`);
+      state.openreviewPapers = selectedVenue || selectedYear || els.openreviewAuthorFilter.value || els.openreviewInstitutionFilter.value || els.openreviewThemeFilter.value || els.openreviewDecisionFilter.value || els.openreviewStatusFilter.value
+        ? state.openreviewPapers
+        : normalizePaperRecords(payload.records || []);
+      state.filteredOpenreviewPapers = normalizePaperRecords(payload.records || []);
+      state.openreviewStatus = normalizeOpenreviewSourceMetadata(payload.source_metadata || {});
+      if (selectedVenue && selectedYear) {
+        const summaryPayload = await fetchApi(`/summary?venue=${encodeURIComponent(selectedVenue)}&year=${encodeURIComponent(selectedYear)}`);
+        state.currentOpenreviewSummary = summaryPayload.summary || {};
+        state.openreviewStatus = normalizeOpenreviewSourceMetadata(summaryPayload.source_metadata || payload.source_metadata || {});
+      } else {
+        state.currentOpenreviewSummary = {};
+      }
+      renderOpenreviewSummaryCards();
+      renderOpenreviewSection();
+      bindOpenreviewInfoIcons();
+      return;
+    }
+  } catch (error) {
+    state.openreviewApiAvailable = false;
+  }
+
+  state.filteredOpenreviewPapers = state.openreviewPapers.filter((record) => matchesOpenreviewFilters(record));
+  state.currentOpenreviewSummary = {};
+  renderOpenreviewSummaryCards();
+  renderOpenreviewSection();
+  bindOpenreviewInfoIcons();
 }
 
 function getTreemapYearOptions() {
@@ -795,6 +983,8 @@ function matchesOpenreviewFilters(record) {
   const authorQuery = String(els.openreviewAuthorFilter.value || "").trim().toLowerCase();
   const institutionQuery = String(els.openreviewInstitutionFilter.value || "").trim().toLowerCase();
   const themeQuery = String(els.openreviewThemeFilter.value || "").trim().toLowerCase();
+  const decisionMatch = !els.openreviewDecisionFilter.value || String(record.decision || "").toLowerCase().includes(String(els.openreviewDecisionFilter.value).toLowerCase());
+  const statusMatch = !els.openreviewStatusFilter.value || String(record.status || "").toLowerCase().includes(String(els.openreviewStatusFilter.value).toLowerCase());
   const verificationMatch = !els.openreviewVerificationFilter.value || record.verification_status === els.openreviewVerificationFilter.value;
 
   const authorMatch = !authorQuery || record.authors.some((author) => String(author).toLowerCase().includes(authorQuery));
@@ -806,7 +996,20 @@ function matchesOpenreviewFilters(record) {
     String(record.title || "").toLowerCase().includes(themeQuery) ||
     String(record.abstract || "").toLowerCase().includes(themeQuery);
 
-  return venueMatch && yearMatch && authorMatch && institutionMatch && themeMatch && verificationMatch;
+  return venueMatch && yearMatch && authorMatch && institutionMatch && themeMatch && decisionMatch && statusMatch && verificationMatch;
+}
+
+function renderOpenreviewSummaryCards() {
+  const venue = els.openreviewVenueFilter.value || state.openreviewStatus.venue || "All supported conferences";
+  const year = els.openreviewYearFilter.value || state.openreviewStatus.year || "All years";
+  const source = state.openreviewApiAvailable ? "OpenReview API + cache" : "Cached conference export";
+  const verification = state.openreviewStatus.verification_status || "Needs verification";
+  const fetchDate = state.openreviewStatus.last_fetch_date || "Needs verification";
+
+  els.openreviewSummarySource.textContent = source;
+  els.openreviewSummaryVenueYear.textContent = `${venue} | ${year}`;
+  els.openreviewSummaryFetchDate.textContent = formatDateValue(fetchDate);
+  els.openreviewSummaryVerification.textContent = verification;
 }
 
 function renderOpenreviewSection() {
@@ -940,7 +1143,7 @@ function renderOpenreviewSectorSplit() {
 }
 
 function renderOpenreviewGeography() {
-  const rows = state.openreviewAnalytics.summary?.geographic_distribution || [];
+  const rows = state.currentOpenreviewSummary?.geographic_distribution || [];
   els.openreviewGeographyBody.innerHTML = rows.length
     ? rows.map((row) => `
         <tr>
@@ -1384,6 +1587,10 @@ function classifyInstitution(value) {
 }
 
 function bindOpenreviewInfoIcons() {
+  if (openreviewInfoBound) {
+    return;
+  }
+  openreviewInfoBound = true;
   document.querySelectorAll("[data-openreview-info]").forEach((icon) => {
     icon.addEventListener("mouseenter", () => showOpenreviewTooltip(icon));
     icon.addEventListener("focus", () => showOpenreviewTooltip(icon));

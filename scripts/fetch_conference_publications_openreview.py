@@ -19,9 +19,11 @@ from fetch_openreview import (  # noqa: E402
     build_analytics,
     build_failure_outputs,
     build_records,
+    attach_author_profile_affiliations,
     content_value,
     determine_fields_missing,
     fetch_accepted_notes,
+    load_author_profiles,
     normalize_openreview_object,
     raw_fetch_json,
     try_group_candidates,
@@ -215,6 +217,16 @@ def merge_publication_payload(path: Path, venue: str, year: int, records: list[d
     return payload
 
 
+def get_existing_cycle_context(path: Path, venue: str, year: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    payload = load_json(path)
+    records = [
+        record for record in payload.get("records", [])
+        if str(record.get("venue", "")).lower() == venue.lower() and int(record.get("year", 0) or 0) == year
+    ]
+    summary = payload.get("analytics_by_venue_year", {}).get(f"{venue.lower()}::{year}", {})
+    return records, summary
+
+
 def extract_group_fields(gateway: OpenReviewGateway, mapping: dict[str, Any]) -> tuple[str, str, str, str]:
     group, selected_group_id = try_group_candidates(gateway, mapping)
     submission_invitation = "Needs verification"
@@ -231,22 +243,31 @@ def extract_group_fields(gateway: OpenReviewGateway, mapping: dict[str, Any]) ->
     return selected_group_id, submission_invitation, decision_invitation, rejected_venueid
 
 
-def main() -> int:
-    args = parse_args()
-    source_map_path = Path(args.source_map)
-    master_venues_path = Path(args.master_venues)
-    output_json_path = Path(args.output_json)
-    output_csv_path = Path(args.output_csv)
-
-    source_entry = load_source_entry(source_map_path, args.venue, args.year)
-    master_venue = load_master_venue(master_venues_path, args.venue)
+def run_fetch(
+    *,
+    venue: str,
+    year: int,
+    source_map_path: Path = DEFAULT_SOURCE_MAP_PATH,
+    master_venues_path: Path = DEFAULT_MASTER_VENUES_PATH,
+    output_json_path: Path = DEFAULT_OUTPUT_JSON,
+    output_csv_path: Path = DEFAULT_OUTPUT_CSV,
+) -> dict[str, Any]:
+    source_entry = load_source_entry(source_map_path, venue, year)
+    master_venue = load_master_venue(master_venues_path, venue)
 
     if str(master_venue.get("venue_type", "")) != "Conference":
-        raise SystemExit(f"{args.venue} is not a Conference in the master venue list.")
+        raise SystemExit(f"{venue} is not a Conference in the master venue list.")
 
     if not bool(source_entry.get("openreview_supported")):
-        print("OpenReview not supported for this conference. Needs alternate source.")
-        return 0
+        return {
+            "venue": venue,
+            "year": year,
+            "supported": False,
+            "message": "OpenReview not supported for this conference. Needs alternate source.",
+            "records_fetched": 0,
+            "csv_updated": False,
+            "json_updated": False,
+        }
 
     mapping = {
         "venue": source_entry["venue"],
@@ -279,8 +300,10 @@ def main() -> int:
             decision_notes,
             gateway.mode,
         )
+        author_profiles = load_author_profiles(gateway, records)
+        records = attach_author_profile_affiliations(records, author_profiles)
         fields_missing = determine_fields_missing(records or [{field: "Needs verification" for field in CORE_FIELDS}])
-        analytics = build_analytics(records, mapping, gateway.mode, selected_group_id, fields_missing)
+        analytics = build_analytics(records, mapping, gateway.mode, selected_group_id, fields_missing, author_profiles)
         analytics["fetch_status"]["selected_note_venueid"] = selected_note_venueid or "Needs verification"
         analytics["fetch_status"]["submission_invitation_id"] = submission_invitation
         fetch_status = analytics["fetch_status"]
@@ -290,7 +313,36 @@ def main() -> int:
         fetch_status = analytics["fetch_status"]
         fetch_status["selected_note_venueid"] = selected_note_venueid or "Needs verification"
 
-    merged_payload = merge_publication_payload(output_json_path, args.venue, args.year, records, fetch_status, analytics)
+    existing_records, existing_summary = get_existing_cycle_context(output_json_path, venue, year)
+    preserve_existing_records = fetch_status.get("fetch_status") == "Fetch failed" and bool(existing_records)
+    records_to_write = existing_records if preserve_existing_records else records
+    analytics_summary = analytics.get("summary", {})
+    if preserve_existing_records:
+        existing_fields_missing = determine_fields_missing(
+            existing_records or [{field: "Needs verification" for field in CORE_FIELDS}]
+        )
+        rebuilt_analytics = build_analytics(
+            existing_records,
+            mapping,
+            gateway.mode,
+            selected_group_id or mapping.get("group_id", "Needs verification"),
+            existing_fields_missing,
+            {},
+        )
+        analytics_summary = rebuilt_analytics.get("summary", {}) or existing_summary
+    analytics_to_write = {"summary": analytics_summary}
+    if preserve_existing_records:
+        fetch_status["preserved_existing_records"] = len(existing_records)
+        fetch_status["preserved_cached_summary"] = bool(existing_summary)
+
+    merged_payload = merge_publication_payload(
+        output_json_path,
+        venue,
+        year,
+        records_to_write,
+        fetch_status,
+        analytics_to_write
+    )
     write_json(output_json_path, merged_payload)
     write_csv(output_csv_path, merged_payload["records"])
     csv_updated = True
@@ -307,15 +359,48 @@ def main() -> int:
     update_source_mapping(source_map_path, source_entry)
     update_master_venues(master_venues_path, source_entry)
 
-    first_five_titles = [record.get("title", "Needs verification") for record in records[:5]]
-    print(f"Group ID used: {selected_group_id}")
-    print(f"Number of papers fetched: {len(records)}")
+    first_five_titles = [record.get("title", "Needs verification") for record in records_to_write[:5]]
+    return {
+        "venue": venue,
+        "year": year,
+        "supported": True,
+        "group_id_used": selected_group_id,
+        "records_fetched": len(records),
+        "records_written": len(records_to_write),
+        "preserved_existing_records": len(existing_records) if preserve_existing_records else 0,
+        "first_five_titles": first_five_titles,
+        "missing_field_counts": fetch_status.get("missing_fields_count", "Needs verification"),
+        "csv_updated": csv_updated,
+        "json_updated": json_updated,
+        "fetch_status": fetch_status,
+        "analytics_summary": analytics_to_write.get("summary", {}),
+        "message": "Completed" if fetch_status.get("fetch_status") != "Fetch failed" else "Fetch failed",
+    }
+
+
+def main() -> int:
+    args = parse_args()
+    result = run_fetch(
+        venue=args.venue,
+        year=args.year,
+        source_map_path=Path(args.source_map),
+        master_venues_path=Path(args.master_venues),
+        output_json_path=Path(args.output_json),
+        output_csv_path=Path(args.output_csv),
+    )
+    if not result.get("supported", True):
+        print(result["message"])
+        return 0
+    print(f"Group ID used: {result.get('group_id_used', 'Needs verification')}")
+    print(f"Number of papers fetched: {result.get('records_fetched', 0)}")
+    if result.get("preserved_existing_records"):
+        print(f"Cached records retained after fetch failure: {result['preserved_existing_records']}")
     print("First 5 paper titles:")
-    for title in first_five_titles:
+    for title in result.get("first_five_titles", []):
         print(f"- {title}")
-    print(f"Missing-field counts: {fetch_status.get('missing_fields_count', 'Needs verification')}")
-    print(f"CSV updated: {csv_updated}")
-    print(f"JSON updated: {json_updated}")
+    print(f"Missing-field counts: {result.get('missing_field_counts', 'Needs verification')}")
+    print(f"CSV updated: {result.get('csv_updated', False)}")
+    print(f"JSON updated: {result.get('json_updated', False)}")
     return 0
 
 

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Venue Profile | Academic Venue Intelligence Hub</title>
-    <link rel="stylesheet" href="styles.css?v=20260514-5">
+    <link rel="stylesheet" href="styles.css?v=20260518-14">
   </head>
   <body>
     <header class="topbar">
@@ -46,24 +46,178 @@
 
       <section class="metrics-grid" id="keyMetrics" aria-label="Key metrics"></section>
 
-      <section class="panel" id="openreviewSnapshot">
+      <section class="panel" id="conferencePublicationFeed">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Live Source</p>
-            <h2>OpenReview Monitoring Snapshot</h2>
+            <p class="eyebrow">Conference Publications</p>
+            <h2>Live OpenReview Paper Feed</h2>
           </div>
+          <span id="conferencePublicationResultCount" class="muted">--</span>
         </div>
-        <p id="openreviewSnapshotNote" class="section-note"></p>
-        <div class="mini-metrics" id="openreviewSnapshotMetrics"></div>
+        <p id="conferencePublicationNote" class="section-note">Loading conference publication data...</p>
+        <div class="toolbar openreview-toolbar toolbar-single">
+          <label>
+            Search papers, authors, or topics
+            <input id="conferencePublicationSearch" type="search" placeholder="Search title, author, institution, topic">
+          </label>
+          <label>
+            Year
+            <select id="conferencePublicationYear">
+              <option value="">All years</option>
+            </select>
+          </label>
+        </div>
+        <section class="subpanel institution-treemap-panel">
+          <div class="section-heading">
+              <div>
+                <p class="eyebrow">Institution Map</p>
+                <h3>Top Institutions in Accepted Papers</h3>
+              </div>
+              <span id="conferencePublicationTreemapCount" class="muted">--</span>
+            </div>
+              <p id="conferencePublicationTreemapNote" class="section-note">The treemap shows the selected NeurIPS year using OpenReview-backed accepted-paper records plus current or historical OpenReview author-profile affiliation evidence. Click an institution tile to see the linked papers and authors.</p>
+          <div class="conference-treemap">
+            <div class="treemap-summary">
+              <span id="conferencePublicationTreemapSummary">Loading institution map...</span>
+            </div>
+            <div id="conferencePublicationTreemapGrid" class="treemap-unified-grid"></div>
+          </div>
+        </section>
+        <div class="subpanel-grid">
+          <section class="subpanel">
+            <h3>Top recurring authors</h3>
+            <div class="table-wrap compact-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Author</th>
+                    <th>Papers</th>
+                  </tr>
+                </thead>
+                <tbody id="conferencePublicationAuthors"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="subpanel">
+            <h3>Research themes</h3>
+            <div class="table-wrap compact-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Theme</th>
+                    <th>Papers</th>
+                  </tr>
+                </thead>
+                <tbody id="conferencePublicationThemes"></tbody>
+              </table>
+            </div>
+          </section>
+            <section class="subpanel">
+              <h3>Top universities</h3>
+              <div class="table-wrap compact-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>University / institution</th>
+                      <th>Accepted papers</th>
+                    </tr>
+                  </thead>
+                  <tbody id="conferencePublicationUniversities"></tbody>
+                </table>
+              </div>
+          </section>
+          <section class="subpanel">
+            <h3>Industry vs academia</h3>
+            <div class="table-wrap compact-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Papers</th>
+                  </tr>
+                </thead>
+                <tbody id="conferencePublicationSectorSplit"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <div class="table-wrap compact-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Author</th>
+                <th>Papers</th>
+                <th>Accepted papers</th>
+                <th>University / institution affiliation</th>
+                <th>Institution type</th>
+                <th>Verification</th>
+              </tr>
+            </thead>
+            <tbody id="conferencePublicationAuthorBackground"></tbody>
+          </table>
+        </div>
         <div class="table-wrap compact-table">
           <table>
             <thead>
               <tr>
                 <th>Signal</th>
-                <th>Current value</th>
+                <th>Value</th>
               </tr>
             </thead>
-            <tbody id="openreviewSnapshotBody"></tbody>
+            <tbody id="conferencePublicationSummaryBody"></tbody>
+          </table>
+        </div>
+        <div class="table-wrap compact-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Institution</th>
+                    <th>Accepted papers</th>
+                    <th>Verification</th>
+                  </tr>
+                </thead>
+            <tbody id="conferencePublicationInstitutions"></tbody>
+          </table>
+        </div>
+        <section class="subpanel" id="conferencePublicationInstitutionDetail" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Institution Evidence</p>
+              <h3 id="conferencePublicationInstitutionTitle">Selected institution</h3>
+            </div>
+            <span id="conferencePublicationInstitutionCount" class="muted">--</span>
+          </div>
+            <p id="conferencePublicationInstitutionNote" class="section-note">Click an institution above to see the matching papers and authors.</p>
+          <div class="table-wrap compact-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Paper</th>
+                  <th>Authors included</th>
+                  <th>Institution evidence</th>
+                  <th>Decision</th>
+                  <th>OpenReview</th>
+                </tr>
+              </thead>
+              <tbody id="conferencePublicationInstitutionBody"></tbody>
+            </table>
+          </div>
+        </section>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Title</th>
+                <th>Authors</th>
+                <th>Affiliations</th>
+                <th>Decision</th>
+                <th>Verification</th>
+                <th>OpenReview</th>
+              </tr>
+            </thead>
+            <tbody id="conferencePublicationFeedBody"></tbody>
           </table>
         </div>
       </section>
@@ -374,6 +528,6 @@
 
     <div id="infoTooltip" class="info-tooltip" role="dialog" aria-live="polite" hidden></div>
 
-    <script src="venue.js?v=20260514-14"></script>
+    <script src="venue.js?v=20260518-15"></script>
   </body>
 </html>
